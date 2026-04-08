@@ -1,0 +1,149 @@
+<div class="container mt-4 fade-in-up">
+  <div class="row">
+    <div class="col-12">
+      <button class="btn btn-outline-light mb-3" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i> Back to Destinations
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3 text-muted">Loading destination details...</p>
+  </div>
+
+  <div *ngIf="!isLoading && destination" class="row g-4">
+    <!-- Left Column - Destination Info -->
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0">
+        <img 
+          [src]="destination.flagUrl" 
+          class="card-img-top" 
+          [alt]="destination.countryName + ' flag'"
+          style="height: 300px; object-fit: cover;"
+          (error)="onFlagError($event)">
+        <div class="card-body">
+          <h2 class="card-title">
+            {{ destination.countryName }}
+            <span class="badge bg-primary ms-2">{{ destination.countryCode }}</span>
+          </h2>
+          <p class="text-muted">
+            Added on {{ destination.createdOn | date:'fullDate' }}
+          </p>
+          
+          <div class="mt-4">
+            <h5 class="mb-3">Country Information</h5>
+            <div class="info-grid">
+              <div class="info-item">
+                <i class="bi bi-building"></i>
+                <div>
+                  <small class="text-muted">Capital</small>
+                  <p class="mb-0 fw-bold">{{ destination.capital || 'N/A' }}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-globe"></i>
+                <div>
+                  <small class="text-muted">Region</small>
+                  <p class="mb-0 fw-bold">{{ destination.region || 'N/A' }}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-diagram-3"></i>
+                <div>
+                  <small class="text-muted">Subregion</small>
+                  <p class="mb-0 fw-bold">{{ destination.subregion || 'N/A' }}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-people"></i>
+                <div>
+                  <small class="text-muted">Population</small>
+                  <p class="mb-0 fw-bold">{{ formatPopulation(destination.population) }}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-cash"></i>
+                <div>
+                  <small class="text-muted">Currency</small>
+                  <p class="mb-0 fw-bold">{{ destination.currencyName || 'N/A' }} ({{ destination.currencyCode || 'N/A' }})</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-chat"></i>
+                <div>
+                  <small class="text-muted">Languages</small>
+                  <p class="mb-0 fw-bold">{{ destination.languages || 'N/A' }}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-clock"></i>
+                <div>
+                  <small class="text-muted">Timezones</small>
+                  <p class="mb-0 fw-bold">{{ destination.timezones || 'N/A' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column - Add to Wishlist -->
+    <div class="col-md-6">
+      <!-- If already in wishlist -->
+      <div class="card shadow-lg border-0" *ngIf="isInWishlist">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0"><i class="bi bi-heart-fill"></i> Already in Wishlist</h5>
+        </div>
+        <div class="card-body text-center py-5">
+          <i class="bi bi-heart-fill text-success" style="font-size: 4rem;"></i>
+          <h4 class="mt-3">{{ destination.countryName }} is in your wishlist!</h4>
+          <p class="text-muted">You can manage this destination from your wishlist page.</p>
+          <a routerLink="/user/wishlist" class="btn btn-outline-success mt-3">
+            <i class="bi bi-heart"></i> View My Wishlist
+          </a>
+        </div>
+      </div>
+
+      <!-- Add to wishlist form -->
+      <div class="card shadow-lg border-0" *ngIf="!isInWishlist">
+        <div class="card-header bg-gradient-primary text-white">
+          <h5 class="mb-0"><i class="bi bi-heart"></i> Add to Wishlist</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-4">
+            <label class="form-label fw-bold">Priority Level</label>
+            <div class="priority-slider">
+              <input type="range" class="form-range" min="1" max="5" [(ngModel)]="wishlistPriority">
+              <div class="priority-labels">
+                <span>Low (1)</span>
+                <span>Medium (3)</span>
+                <span>High (5)</span>
+              </div>
+            </div>
+            <div class="text-center mt-2">
+              {{ getPriorityStars(wishlistPriority) }}
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <label class="form-label fw-bold">Personal Notes</label>
+            <textarea 
+              class="form-control" 
+              rows="4" 
+              [(ngModel)]="wishlistNotes" 
+              placeholder="Why do you want to visit this country? Share your thoughts..."></textarea>
+          </div>
+          
+          <button class="btn btn-primary btn-lg w-100" (click)="addToWishlist()">
+            <i class="bi bi-heart-fill"></i> Add to My Wishlist
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

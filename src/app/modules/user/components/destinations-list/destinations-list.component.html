@@ -1,0 +1,261 @@
+<div class="container mt-4 fade-in-up">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="display-4 text-black">🌍 Explore Destinations</h1>
+      <p class="lead text-black-50">Discover amazing places around the world</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-4"> 
+      <!-- Search and Filter Section -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0">
+              <i class="bi bi-search"></i>
+            </span>
+            <input 
+              type="text" 
+              class="form-control border-start-0" 
+              placeholder="Search by country or capital..."
+              [(ngModel)]="quickSearch"
+              (keyup.enter)="onSearch()">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0">
+              <i class="bi bi-currency-dollar"></i>
+            </span>
+            <input 
+              type="text" 
+              class="form-control border-start-0" 
+              placeholder="Filter by currency..."
+              [(ngModel)]="currencyQuickSearch"
+              (keyup.enter)="onCurrencyFilter()">
+          </div>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+            <i class="bi bi-x-circle"></i> Clear
+          </button>
+        </div>
+        <div class="col-md-3">
+          <div class="dropdown">
+            <button class="btn btn-outline-primary w-100 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-sort-down"></i> Sort: {{ getSortDisplayText() }}
+            </button>
+            <ul class="dropdown-menu w-100">
+              <li><h6 class="dropdown-header">Sort by Creation Date</h6></li>
+              <li>
+                <a class="dropdown-item" href="#" (click)="setSort('CREATION_DATE', 'DESC'); $event.preventDefault()">
+                  <i class="bi bi-calendar-check"></i> Newest First
+                  <i class="bi bi-check-lg float-end" *ngIf="orderBy === 'CREATION_DATE' && orderDir === 'DESC'"></i>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" (click)="setSort('CREATION_DATE', 'ASC'); $event.preventDefault()">
+                  <i class="bi bi-calendar"></i> Oldest First
+                  <i class="bi bi-check-lg float-end" *ngIf="orderBy === 'CREATION_DATE' && orderDir === 'ASC'"></i>
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header">Sort by Last Modified</h6></li>
+              <li>
+                <a class="dropdown-item" href="#" (click)="setSort('LAST_MODIFICATION_DATE', 'DESC'); $event.preventDefault()">
+                  <i class="bi bi-clock-history"></i> Recently Modified
+                  <i class="bi bi-check-lg float-end" *ngIf="orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'DESC'"></i>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" (click)="setSort('LAST_MODIFICATION_DATE', 'ASC'); $event.preventDefault()">
+                  <i class="bi bi-clock"></i> Oldest Modified
+                  <i class="bi bi-check-lg float-end" *ngIf="orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'ASC'"></i>
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header">Sort by Country Name</h6></li>
+              <li>
+                <a class="dropdown-item" href="#" (click)="setSort('COUNTRY_NAME', 'ASC'); $event.preventDefault()">
+                  <i class="bi bi-sort-alpha-down"></i> A to Z
+                  <i class="bi bi-check-lg float-end" *ngIf="orderBy === 'COUNTRY_NAME' && orderDir === 'ASC'"></i>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" (click)="setSort('COUNTRY_NAME', 'DESC'); $event.preventDefault()">
+                  <i class="bi bi-sort-alpha-up"></i> Z to A
+                  <i class="bi bi-check-lg float-end" *ngIf="orderBy === 'COUNTRY_NAME' && orderDir === 'DESC'"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Sort Buttons with ASC/DESC Toggle -->
+      <div class="quick-sort-buttons mb-4">
+        <div class="d-flex flex-wrap gap-2">
+          <!-- Creation Date Sort -->
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-sm sorting-btn" 
+                    [class.btn-primary]="orderBy === 'CREATION_DATE'"
+                    [class.btn-outline-secondary]="orderBy !== 'CREATION_DATE'" 
+                    (click)="toggleSort('CREATION_DATE')">
+              <i class="bi bi-calendar"></i> Creation Date
+            </button>
+            <button type="button" class="btn btn-sm sorting-btn-arrow" 
+                    [class.btn-primary]="orderBy === 'CREATION_DATE' && orderDir === 'ASC'"
+                    [class.btn-outline-secondary]="!(orderBy === 'CREATION_DATE' && orderDir === 'ASC')"
+                    (click)="setSort('CREATION_DATE', 'ASC')"
+                    *ngIf="orderBy === 'CREATION_DATE'"
+                    title="Oldest First">
+              <i class="bi bi-arrow-up"></i>
+            </button>
+            <button type="button" class="btn btn-sm sorting-btn-arrow" 
+                    [class.btn-primary]="orderBy === 'CREATION_DATE' && orderDir === 'DESC'"
+                    [class.btn-outline-secondary]="!(orderBy === 'CREATION_DATE' && orderDir === 'DESC')"
+                    (click)="setSort('CREATION_DATE', 'DESC')"
+                    *ngIf="orderBy === 'CREATION_DATE'"
+                    title="Newest First">
+              <i class="bi bi-arrow-down"></i>
+            </button>
+          </div>
+
+          <!-- Last Modified Sort -->
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-sm sorting-btn" 
+                    [class.btn-primary]="orderBy === 'LAST_MODIFICATION_DATE'"
+                    [class.btn-outline-secondary]="orderBy !== 'LAST_MODIFICATION_DATE'" 
+                    (click)="toggleSort('LAST_MODIFICATION_DATE')">
+              <i class="bi bi-clock-history"></i> Last Modified
+            </button>
+            <button type="button" class="btn btn-sm sorting-btn-arrow" 
+                    [class.btn-primary]="orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'ASC'"
+                    [class.btn-outline-secondary]="!(orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'ASC')"
+                    (click)="setSort('LAST_MODIFICATION_DATE', 'ASC')"
+                    *ngIf="orderBy === 'LAST_MODIFICATION_DATE'"
+                    title="Oldest Modified">
+              <i class="bi bi-arrow-up"></i>
+            </button>
+            <button type="button" class="btn btn-sm sorting-btn-arrow" 
+                    [class.btn-primary]="orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'DESC'"
+                    [class.btn-outline-secondary]="!(orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'DESC')"
+                    (click)="setSort('LAST_MODIFICATION_DATE', 'DESC')"
+                    *ngIf="orderBy === 'LAST_MODIFICATION_DATE'"
+                    title="Recently Modified">
+              <i class="bi bi-arrow-down"></i>
+            </button>
+          </div>
+
+          <!-- Country Name Sort -->
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-sm sorting-btn" 
+                    [class.btn-primary]="orderBy === 'COUNTRY_NAME'"
+                    [class.btn-outline-secondary]="orderBy !== 'COUNTRY_NAME'" 
+                    (click)="toggleSort('COUNTRY_NAME')">
+              <i class="bi bi-sort-alpha-down"></i> Country Name
+            </button>
+            <button type="button" class="btn btn-sm sorting-btn-arrow" 
+                    [class.btn-primary]="orderBy === 'COUNTRY_NAME' && orderDir === 'ASC'"
+                    [class.btn-outline-secondary]="!(orderBy === 'COUNTRY_NAME' && orderDir === 'ASC')"
+                    (click)="setSort('COUNTRY_NAME', 'ASC')"
+                    *ngIf="orderBy === 'COUNTRY_NAME'"
+                    title="A to Z">
+              <i class="bi bi-arrow-up"></i>
+            </button>
+            <button type="button" class="btn btn-sm sorting-btn-arrow" 
+                    [class.btn-primary]="orderBy === 'COUNTRY_NAME' && orderDir === 'DESC'"
+                    [class.btn-outline-secondary]="!(orderBy === 'COUNTRY_NAME' && orderDir === 'DESC')"
+                    (click)="setSort('COUNTRY_NAME', 'DESC')"
+                    *ngIf="orderBy === 'COUNTRY_NAME'"
+                    title="Z to A">
+              <i class="bi bi-arrow-down"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Discovering amazing destinations...</p>
+      </div>
+
+      <!-- Destinations Grid -->
+      <div *ngIf="!isLoading">
+        <div class="row g-4" *ngIf="destinations.length > 0">
+          <div class="col-md-6 col-lg-4 col-xl-3" *ngFor="let destination of destinations">
+            <div class="card destination-card h-100">
+              <div class="flag-container">
+                <img 
+                  [src]="destination.flagUrl" 
+                  class="card-img-top" 
+                  [alt]="destination.countryName + ' flag'"
+                  (error)="onFlagError($event)">
+              </div>
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title mb-0">{{ destination.countryName }}</h5>
+                  <span class="badge bg-primary">{{ destination.countryCode }}</span>
+                </div>
+                <div class="destination-info">
+                  <p><i class="bi bi-building"></i> <strong>Capital:</strong> {{ destination.capital || 'N/A' }}</p>
+                  <p><i class="bi bi-globe"></i> <strong>Region:</strong> {{ destination.region || 'N/A' }}</p>
+                  <p><i class="bi bi-people"></i> <strong>Population:</strong> {{ formatPopulation(destination.population) }}</p>
+                  <p><i class="bi bi-cash"></i> <strong>Currency:</strong> {{ destination.currencyName || 'N/A' }} 
+                    <span class="badge bg-light text-dark">{{ destination.currencyCode || 'N/A' }}</span>
+                  </p>
+                </div>
+              </div>
+              <!-- Card Footer - Updated to open modal -->
+              <div class="card-footer bg-transparent">
+                <div class="d-flex gap-2">
+                  <a [routerLink]="['/user/destinations', destination.id]" class="btn btn-outline-primary flex-grow-1">
+                    <i class="bi bi-eye"></i> Details
+                  </a>
+                  <button class="btn btn-primary" (click)="openWishlistModal(destination)">
+                    <i class="bi bi-heart"></i> Wishlist
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Wishlist Modal -->
+        <app-wishlist-modal
+          #wishlistModal
+          [destinationId]="selectedDestinationId"
+          [destinationName]="selectedDestinationName"
+          [destinationFlag]="selectedDestinationFlag"
+          (success)="onWishlistAdded()">
+        </app-wishlist-modal>
+        
+        <!-- Empty State -->
+        <div *ngIf="destinations.length === 0" class="text-center py-5">
+          <i class="bi bi-compass display-1 text-muted"></i>
+          <h3 class="text-muted mt-3">No destinations found</h3>
+          <p class="text-muted">Try adjusting your search or filters</p>
+        </div>
+
+        <!-- Pagination -->
+        <div *ngIf="totalItems > pageSize" class="mt-4">
+          <app-pagination
+            [currentPage]="currentPage"
+            [totalItems]="totalItems"
+            [pageSize]="pageSize"
+            [maxPagesToShow]="5"
+            (pageChange)="onPageChange($event)">
+          </app-pagination>
+          <div class="pagination-info text-center mt-2">
+            Showing {{ ((currentPage - 1) * pageSize) + 1 }} to 
+            {{ Math.min(currentPage * pageSize, totalItems) }} of {{ totalItems }} destinations
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

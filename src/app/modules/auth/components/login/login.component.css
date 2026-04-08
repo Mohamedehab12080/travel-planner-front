@@ -1,0 +1,260 @@
+/* Login Component Styles */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+}
+
+.card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.5s ease;
+  background: white;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 2rem;
+  border-bottom: none;
+}
+
+.card-header h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.card-header p {
+  opacity: 0.9;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+/* Form Styles */
+.form-label {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+.input-group {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.input-group-text {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-right: none;
+  color: #667eea;
+  padding: 0.75rem 1rem;
+}
+
+.form-control {
+  border: 1px solid #e2e8f0;
+  border-left: none;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  color: #1a202c;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #667eea;
+  background-color: #f8f9ff;
+}
+
+.form-control.is-invalid {
+  border-color: #dc3545;
+  border-left: none;
+}
+
+.invalid-feedback {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  color: #dc3545;
+}
+
+/* Forgot Password Link */
+.text-end .text-decoration-none {
+  color: #667eea;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+}
+
+.text-end .text-decoration-none:hover {
+  color: #764ba2;
+  text-decoration: underline !important;
+}
+
+.text-end i {
+  font-size: 0.75rem;
+}
+
+/* Button Styles */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  padding: 0.875rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-outline-secondary {
+  border: 1px solid #e2e8f0;
+  border-left: none;
+  background: white;
+  color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+  background: #f8f9fa;
+  color: #667eea;
+}
+
+/* Links */
+.text-decoration-none {
+  color: #667eea;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.text-decoration-none:hover {
+  color: #764ba2;
+  text-decoration: underline !important;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spinner-border {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-width: 0.2em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 1rem;
+  }
+  
+  .card-header {
+    padding: 1.5rem;
+  }
+  
+  .card-header h3 {
+    font-size: 1.5rem;
+  }
+  
+  .card-body {
+    padding: 1.5rem;
+  }
+  
+  .btn-primary {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .input-group-text,
+  .form-control {
+    padding: 0.625rem 0.875rem;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: #2d3748;
+  }
+  
+  .card-header {
+    background: linear-gradient(135deg, #5a67d8, #6b46c1);
+  }
+  
+  .form-label {
+    color: #e2e8f0;
+  }
+  
+  .input-group-text {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #a0aec0;
+  }
+  
+  .form-control {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .form-control:focus {
+    background-color: #2d3748;
+  }
+  
+  .btn-outline-secondary {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #a0aec0;
+  }
+  
+  .btn-outline-secondary:hover {
+    background: #2d3748;
+    color: #a0aec0;
+  }
+  
+  .text-end .text-decoration-none {
+    color: #a0aec0;
+  }
+  
+  .text-end .text-decoration-none:hover {
+    color: #cbd5e0;
+  }
+  
+  .text-decoration-none {
+    color: #a0aec0;
+  }
+  
+  .text-decoration-none:hover {
+    color: #cbd5e0;
+  }
+  
+  .text-muted {
+    color: #a0aec0 !important;
+  }
+}

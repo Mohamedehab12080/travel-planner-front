@@ -1,0 +1,19 @@
+.card {
+  border-radius: 10px;
+  border: none;
+}
+
+.card-header {
+  border-radius: 10px 10px 0 0;
+  padding: 20px;
+}
+
+.btn-success {
+  padding: 12px;
+  font-weight: 600;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #198754;
+}

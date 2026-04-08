@@ -1,0 +1,238 @@
+<div class="container-fluid mt-4 fade-in-up">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="display-4 text-black">📊 Admin Dashboard</h1>
+      <p class="lead text-black-50">Welcome back, {{ currentUser?.name }}!</p>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-3">
+      <div class="stat-card total-card" (click)="onPageChange(1)">
+        <div class="stat-icon">
+          <i class="bi bi-globe"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">{{ summary.total }}</h3>
+          <p class="stat-label">Total Destinations</p>
+          <small class="stat-trend">All time</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card pending-card" (click)="onPageChange(1)">
+        <div class="stat-icon">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">{{ summary.pending }}</h3>
+          <p class="stat-label">Pending Approval</p>
+          <small class="stat-trend">Awaiting review</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card approved-card" (click)="onPageChange(1)">
+        <div class="stat-icon">
+          <i class="bi bi-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">{{ summary.approved }}</h3>
+          <p class="stat-label">Approved</p>
+          <small class="stat-trend">Published</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card rejected-card" (click)="onPageChange(1)">
+        <div class="stat-icon">
+          <i class="bi bi-x-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">{{ summary.rejected }}</h3>
+          <p class="stat-label">Rejected</p>
+          <small class="stat-trend">Declined</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Destinations Section -->
+  <div class="card">
+    <div class="card-header">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Destinations</h5>
+        <div class="pagination-info">
+          Showing {{ recentDestinations.length }} of {{ totalItems }} entries
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading destinations...</p>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive" *ngIf="!isLoading && recentDestinations.length > 0">
+        <table class="table table-hover modern-table">
+          <thead>
+            <tr>
+              <th>Country</th>
+              <th>Code</th>
+              <th>Capital</th>
+              <th>Region</th>
+              <th>Population</th>
+              <th>Status</th>
+              <th>Created By</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let destination of recentDestinations">
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <img [src]="destination.flagUrl" class="table-flag" alt="flag" (error)="onFlagError($event)">
+                  <strong>{{ destination.countryName }}</strong>
+                </div>
+                <small class="text-muted d-block">{{ destination.currencyCode || 'No currency' }}</small>
+              </td>
+              <td><span class="badge bg-primary">{{ destination.countryCode }}</span></td>
+              <td>{{ destination.capital || 'N/A' }}</td>
+              <td>{{ destination.region || 'N/A' }}</td>
+              <td>{{ formatPopulation(destination.population) }}</td>
+              <td>
+                <span class="status-badge" [class]="getStatusClass(destination.status)">
+                  <i [class]="getStatusIcon(destination.status)"></i>
+                  {{ destination.status }}
+                </span>
+              </td>
+              <td>{{ destination.createdBy?.fullName || 'System' }}</td>
+              <td>{{ destination.createdOn | date:'mediumDate' }}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary" (click)="viewDetails(destination)">
+                    <i class="bi bi-eye"></i> View
+                </button>
+              </td>
+             </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!isLoading && recentDestinations.length === 0" class="text-center py-5">
+        <i class="bi bi-database-x display-1 text-muted"></i>
+        <h3 class="text-muted mt-3">No destinations found</h3>
+        <p class="text-muted">Start by adding destinations from the external API</p>
+        <a routerLink="/admin/external/fetch" class="btn btn-primary mt-3">
+          <i class="bi bi-cloud-download"></i> Fetch Countries
+        </a>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="totalItems > pageSize" class="d-flex justify-content-center mt-4">
+        <nav>
+          <ul class="pagination">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <a class="page-link" href="#" (click)="onPageChange(currentPage - 1); $event.preventDefault()">
+                <i class="bi bi-chevron-double-left"></i> Previous
+              </a>
+            </li>
+            <li class="page-item active">
+              <span class="page-link">
+                Page {{ currentPage }} of {{ Math.ceil(totalItems / pageSize) }}
+              </span>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage >= Math.ceil(totalItems / pageSize)">
+              <a class="page-link" href="#" (click)="onPageChange(currentPage + 1); $event.preventDefault()">
+                Next <i class="bi bi-chevron-double-right"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <!-- View Details Modal -->
+<div class="modal fade" [class.show]="selectedDestination" [style.display]="selectedDestination ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-gradient-primary text-white">
+        <h5 class="modal-title">Destination Details</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body" *ngIf="selectedDestination">
+        <div class="row">
+          <div class="col-md-5">
+            <img [src]="selectedDestination.flagUrl" class="img-fluid rounded mb-3" alt="Flag" (error)="onFlagError($event)" style="width: 100%; height: 200px; object-fit: cover;">
+            <h4>{{ selectedDestination.countryName }}</h4>
+            <p class="text-muted">{{ selectedDestination.countryCode }}</p>
+            <span class="status-badge" [class]="getStatusClass(selectedDestination.status)">
+              <i [class]="getStatusIcon(selectedDestination.status)"></i>
+              {{ selectedDestination.status }}
+            </span>
+          </div>
+          <div class="col-md-7">
+            <div class="details-grid">
+              <div class="detail-item">
+                <i class="bi bi-building"></i>
+                <div><strong>Capital:</strong> {{ selectedDestination.capital || 'N/A' }}</div>
+              </div>
+              <div class="detail-item">
+                <i class="bi bi-globe"></i>
+                <div><strong>Region:</strong> {{ selectedDestination.region || 'N/A' }}</div>
+              </div>
+              <div class="detail-item" *ngIf="selectedDestination.subregion">
+                <i class="bi bi-diagram-3"></i>
+                <div><strong>Subregion:</strong> {{ selectedDestination.subregion }}</div>
+              </div>
+              <div class="detail-item">
+                <i class="bi bi-people"></i>
+                <div><strong>Population:</strong> {{ formatPopulation(selectedDestination.population) }}</div>
+              </div>
+              <div class="detail-item">
+                <i class="bi bi-cash"></i>
+                <div><strong>Currency:</strong> {{ selectedDestination.currencyName || 'N/A' }} ({{ selectedDestination.currencyCode || 'N/A' }})</div>
+              </div>
+              <div class="detail-item" *ngIf="selectedDestination.languages">
+                <i class="bi bi-chat"></i>
+                <div><strong>Languages:</strong> {{ selectedDestination.languages }}</div>
+              </div>
+              <div class="detail-item">
+                <i class="bi bi-person"></i>
+                <div><strong>Created By:</strong> {{ selectedDestination.createdBy?.fullName || 'System' }}</div>
+              </div>
+              <div class="detail-item">
+                <i class="bi bi-calendar"></i>
+                <div><strong>Created On:</strong> {{ selectedDestination.createdOn | date:'medium' }}</div>
+              </div>
+              <div class="detail-item" *ngIf="selectedDestination.lastModifiedBy">
+                <i class="bi bi-person-badge"></i>
+                <div><strong>Last Modified By:</strong> {{ selectedDestination.lastModifiedBy?.fullName || 'System' }}</div>
+              </div>
+              <div class="detail-item" *ngIf="selectedDestination.lastModifiedOn">
+                <i class="bi bi-calendar-check"></i>
+                <div><strong>Last Modified On:</strong> {{ selectedDestination.lastModifiedOn | date:'medium' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+        <a [routerLink]="['/admin/destinations', selectedDestination?.id]" class="btn btn-primary" *ngIf="selectedDestination">
+          <i class="bi bi-pencil"></i> Manage
+        </a>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div *ngIf="selectedDestination" class="modal-backdrop fade show"></div>
+</div>

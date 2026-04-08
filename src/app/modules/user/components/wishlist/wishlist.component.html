@@ -1,0 +1,442 @@
+<div class="container mt-4 fade-in-up">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="display-4 text-black">❤️ My Wishlist</h1>
+      <p class="lead text-black-50">Your dream destinations collection</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-4">
+      <!-- Filters Section -->
+      <div class="filters-section mb-4">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <input 
+              type="text" 
+              class="form-control" 
+              placeholder="Search destinations..."
+              [(ngModel)]="searchQuery"
+              (keyup.enter)="applyFilters()">
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="statusFilter" (change)="applyFilters()">
+              <option value="">All Status</option>
+              <option value="WANT_TO_VISIT">Want to Visit</option>
+              <option value="PLANNING">Planning</option>
+              <option value="VISITED">Visited</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <input 
+              type="number" 
+              class="form-control" 
+              placeholder="Priority from (1-5)"
+              [(ngModel)]="priorityFrom"
+              (change)="applyFilters()">
+          </div>
+          <div class="col-md-2">
+            <input 
+              type="number" 
+              class="form-control" 
+              placeholder="Priority to (1-5)"
+              [(ngModel)]="priorityTo"
+              (change)="applyFilters()">
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+              <i class="bi bi-x-circle"></i> Clear Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sorting Section -->
+      <div class="sorting-section mb-4">
+        <div class="row align-items-center">
+          <div class="col-md-12">
+            <div class="sorting-buttons-container">
+              <div class="d-flex flex-wrap gap-2">
+                <!-- Priority Sort -->
+                <div class="btn-group" role="group">
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn" 
+                          [class.btn-primary]="orderBy === 'PRIORITY'"
+                          [class.btn-outline-secondary]="orderBy !== 'PRIORITY'"
+                          (click)="toggleSort('PRIORITY')">
+                    <i class="bi bi-star-fill"></i> Priority
+                    <i [class]="getSortIcon('PRIORITY')" *ngIf="orderBy === 'PRIORITY'"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'PRIORITY' && orderDir === 'ASC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'PRIORITY' && orderDir === 'ASC')"
+                          (click)="setSort('PRIORITY', 'ASC')"
+                          *ngIf="orderBy === 'PRIORITY'"
+                          title="Ascending">
+                    <i class="bi bi-arrow-up"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'PRIORITY' && orderDir === 'DESC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'PRIORITY' && orderDir === 'DESC')"
+                          (click)="setSort('PRIORITY', 'DESC')"
+                          *ngIf="orderBy === 'PRIORITY'"
+                          title="Descending">
+                    <i class="bi bi-arrow-down"></i>
+                  </button>
+                </div>
+
+                <!-- Rating Sort -->
+                <div class="btn-group" role="group">
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn" 
+                          [class.btn-primary]="orderBy === 'RATE'"
+                          [class.btn-outline-secondary]="orderBy !== 'RATE'"
+                          (click)="toggleSort('RATE')">
+                    <i class="bi bi-star-half"></i> Rating
+                    <i [class]="getSortIcon('RATE')" *ngIf="orderBy === 'RATE'"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'RATE' && orderDir === 'ASC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'RATE' && orderDir === 'ASC')"
+                          (click)="setSort('RATE', 'ASC')"
+                          *ngIf="orderBy === 'RATE'"
+                          title="Ascending">
+                    <i class="bi bi-arrow-up"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'RATE' && orderDir === 'DESC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'RATE' && orderDir === 'DESC')"
+                          (click)="setSort('RATE', 'DESC')"
+                          *ngIf="orderBy === 'RATE'"
+                          title="Descending">
+                    <i class="bi bi-arrow-down"></i>
+                  </button>
+                </div>
+
+                <!-- Country Name Sort -->
+                <div class="btn-group" role="group">
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn" 
+                          [class.btn-primary]="orderBy === 'COUNTRY_NAME'"
+                          [class.btn-outline-secondary]="orderBy !== 'COUNTRY_NAME'"
+                          (click)="toggleSort('COUNTRY_NAME')">
+                    <i class="bi bi-sort-alpha-down"></i> Country
+                    <i [class]="getSortIcon('COUNTRY_NAME')" *ngIf="orderBy === 'COUNTRY_NAME'"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'COUNTRY_NAME' && orderDir === 'ASC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'COUNTRY_NAME' && orderDir === 'ASC')"
+                          (click)="setSort('COUNTRY_NAME', 'ASC')"
+                          *ngIf="orderBy === 'COUNTRY_NAME'"
+                          title="A to Z">
+                    <i class="bi bi-arrow-up"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'COUNTRY_NAME' && orderDir === 'DESC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'COUNTRY_NAME' && orderDir === 'DESC')"
+                          (click)="setSort('COUNTRY_NAME', 'DESC')"
+                          *ngIf="orderBy === 'COUNTRY_NAME'"
+                          title="Z to A">
+                    <i class="bi bi-arrow-down"></i>
+                  </button>
+                </div>
+
+                <!-- Creation Date Sort -->
+                <div class="btn-group" role="group">
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn" 
+                          [class.btn-primary]="orderBy === 'CREATION_DATE'"
+                          [class.btn-outline-secondary]="orderBy !== 'CREATION_DATE'"
+                          (click)="toggleSort('CREATION_DATE')">
+                    <i class="bi bi-calendar-plus"></i> Created
+                    <i [class]="getSortIcon('CREATION_DATE')" *ngIf="orderBy === 'CREATION_DATE'"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'CREATION_DATE' && orderDir === 'ASC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'CREATION_DATE' && orderDir === 'ASC')"
+                          (click)="setSort('CREATION_DATE', 'ASC')"
+                          *ngIf="orderBy === 'CREATION_DATE'"
+                          title="Oldest First">
+                    <i class="bi bi-arrow-up"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'CREATION_DATE' && orderDir === 'DESC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'CREATION_DATE' && orderDir === 'DESC')"
+                          (click)="setSort('CREATION_DATE', 'DESC')"
+                          *ngIf="orderBy === 'CREATION_DATE'"
+                          title="Newest First">
+                    <i class="bi bi-arrow-down"></i>
+                  </button>
+                </div>
+
+                <!-- Last Modified Date Sort -->
+                <div class="btn-group" role="group">
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn" 
+                          [class.btn-primary]="orderBy === 'LAST_MODIFICATION_DATE'"
+                          [class.btn-outline-secondary]="orderBy !== 'LAST_MODIFICATION_DATE'"
+                          (click)="toggleSort('LAST_MODIFICATION_DATE')">
+                    <i class="bi bi-clock-history"></i> Modified
+                    <i [class]="getSortIcon('LAST_MODIFICATION_DATE')" *ngIf="orderBy === 'LAST_MODIFICATION_DATE'"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'ASC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'ASC')"
+                          (click)="setSort('LAST_MODIFICATION_DATE', 'ASC')"
+                          *ngIf="orderBy === 'LAST_MODIFICATION_DATE'"
+                          title="Oldest Modified">
+                    <i class="bi bi-arrow-up"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'DESC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'LAST_MODIFICATION_DATE' && orderDir === 'DESC')"
+                          (click)="setSort('LAST_MODIFICATION_DATE', 'DESC')"
+                          *ngIf="orderBy === 'LAST_MODIFICATION_DATE'"
+                          title="Recently Modified">
+                    <i class="bi bi-arrow-down"></i>
+                  </button>
+                </div>
+
+                <!-- Visited Date Sort -->
+                <div class="btn-group" role="group">
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn" 
+                          [class.btn-primary]="orderBy === 'VISITED_DATE'"
+                          [class.btn-outline-secondary]="orderBy !== 'VISITED_DATE'"
+                          (click)="toggleSort('VISITED_DATE')">
+                    <i class="bi bi-calendar-check"></i> Visited
+                    <i [class]="getSortIcon('VISITED_DATE')" *ngIf="orderBy === 'VISITED_DATE'"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'VISITED_DATE' && orderDir === 'ASC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'VISITED_DATE' && orderDir === 'ASC')"
+                          (click)="setSort('VISITED_DATE', 'ASC')"
+                          *ngIf="orderBy === 'VISITED_DATE'"
+                          title="Oldest Visit">
+                    <i class="bi bi-arrow-up"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm sorting-btn-arrow" 
+                          [class.btn-primary]="orderBy === 'VISITED_DATE' && orderDir === 'DESC'"
+                          [class.btn-outline-secondary]="!(orderBy === 'VISITED_DATE' && orderDir === 'DESC')"
+                          (click)="setSort('VISITED_DATE', 'DESC')"
+                          *ngIf="orderBy === 'VISITED_DATE'"
+                          title="Most Recent Visit">
+                    <i class="bi bi-arrow-down"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 mt-3">
+            <div class="sorting-info text-center text-md-end">
+              <span class="badge bg-secondary" *ngIf="orderBy">
+                <i class="bi bi-sort-down"></i> Sorting: {{ getSortDisplayText() }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading your wishlist...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!isLoading && wishlistItems.length === 0" class="text-center py-5">
+        <i class="bi bi-heart-empty display-1 text-muted"></i>
+        <h3 class="text-muted mt-3">Your wishlist is empty</h3>
+        <p class="text-muted">Start exploring destinations and add your favorites!</p>
+        <a routerLink="/user/destinations" class="btn btn-primary btn-lg mt-3">
+          <i class="bi bi-globe"></i> Browse Destinations
+        </a>
+      </div>
+
+      <!-- Wishlist Grid -->
+      <div class="row g-4" *ngIf="!isLoading && wishlistItems.length > 0">
+        <div class="col-md-6 col-lg-4" *ngFor="let item of wishlistItems">
+          <div class="card wishlist-card h-100">
+            <div class="flag-container">
+              <img 
+                [src]="item.destination.flagUrl" 
+                class="card-img-top" 
+                [alt]="item.destination.countryName + ' flag'"
+                (error)="onFlagError($event)">
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <h5 class="card-title mb-0">{{ item.destination.countryName }}</h5>
+                  <span class="badge bg-secondary mt-1">{{ item.destination.countryCode }}</span>
+                </div>
+                <span [class]="getStatusBadgeClass(item.status)">
+                  <i [class]="getStatusIcon(item.status)"></i> 
+                  {{ getStatusDisplayText(item.status) }}
+                </span>
+              </div>
+              
+              <div class="destination-info mb-3">
+                <p class="mb-1 small" *ngIf="item.destination.capital">
+                  <i class="bi bi-building"></i> Capital: {{ item.destination.capital }}
+                </p>
+                <p class="mb-1 small" *ngIf="item.destination.region">
+                  <i class="bi bi-globe"></i> Region: {{ item.destination.region }}
+                </p>
+                <p class="mb-1 small" *ngIf="item.destination.currencyName">
+                  <i class="bi bi-cash"></i> Currency: {{ item.destination.currencyName }} ({{ item.destination.currencyCode }})
+                </p>
+              </div>
+              
+              <div class="priority-section mb-3">
+                <small class="text-muted">Priority Level</small>
+                <div class="priority-stars">{{ getPriorityStars(item.priority) }}</div>
+              </div>
+              
+              <div class="rating-section mb-3" *ngIf="item.status === 'VISITED' && item.rating">
+                <small class="text-muted">Your Rating</small>
+                <div class="rating-stars text-warning">{{ getRatingStars(item.rating) }}</div>
+              </div>
+              
+              <div class="visited-date mb-3" *ngIf="item.status === 'VISITED' && item.visitedDate">
+                <small class="text-muted">Visited Date</small>
+                <p class="mb-0 small">{{ item.visitedDate | date:'MMMM d, y' }}</p>
+              </div>
+              
+              <div class="notes-section" *ngIf="item.notes">
+                <small class="text-muted">Notes</small>
+                <p class="mb-0 small">{{ item.notes }}</p>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent">
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary btn-sm flex-grow-1" (click)="startEditing(item)">
+                  <i class="bi bi-pencil"></i> Edit
+                </button>
+                <button class="btn btn-outline-danger btn-sm flex-grow-1" (click)="removeFromWishlist(item)">
+                  <i class="bi bi-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="totalItems > pageSize" class="mt-4">
+        <app-pagination
+          [currentPage]="currentPage"
+          [totalItems]="totalItems"
+          [pageSize]="pageSize"
+          [maxPagesToShow]="5"
+          (pageChange)="onPageChange($event)">
+        </app-pagination>
+        <div class="pagination-info text-center mt-2">
+          Showing {{ ((currentPage - 1) * pageSize) + 1 }} to 
+          {{ Math.min(currentPage * pageSize, totalItems) }} of {{ totalItems }} items
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" [class.show]="editingItem" [style.display]="editingItem ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-gradient-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-pencil-square"></i> Edit Wishlist Item
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cancelEditing()"></button>
+      </div>
+      <div class="modal-body" *ngIf="editingItem">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Status</label>
+              <select class="form-select" [(ngModel)]="editingItem.status">
+                <option value="WANT_TO_VISIT">🌟 Want to Visit</option>
+                <option value="PLANNING">📅 Planning</option>
+                <option value="VISITED">✅ Visited</option>
+              </select>
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label fw-bold">Priority (1-5)</label>
+              <input type="range" class="form-range" min="1" max="5" [(ngModel)]="editingItem.priority">
+              <div class="text-center mt-2">{{ getPriorityStars(editingItem.priority) }}</div>
+            </div>
+            
+            <div class="mb-3" *ngIf="editingItem.status === 'VISITED'">
+              <label class="form-label fw-bold">Rating (1-5)</label>
+              <input type="range" class="form-range" min="1" max="5" [(ngModel)]="editingItem.rating">
+              <div class="text-center mt-2 text-warning">{{ getRatingStars(editingItem.rating) }}</div>
+            </div>
+            
+            <div class="mb-3" *ngIf="editingItem.status === 'VISITED'">
+              <label class="form-label fw-bold">Visited Date</label>
+              <input type="date" class="form-control" [(ngModel)]="editingItem.visitedDate">
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Personal Notes</label>
+              <textarea 
+                class="form-control" 
+                rows="6" 
+                [(ngModel)]="editingItem.notes" 
+                placeholder="Why do you want to visit this country? Share your thoughts, travel plans, or memories..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cancelEditing()">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="saveEditing()">
+          <i class="bi bi-save"></i> Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" [class.show]="showDeleteConfirm" [style.display]="showDeleteConfirm ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Remove from Wishlist</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="showDeleteConfirm = false"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to remove <strong>{{ itemToDelete?.destination?.countryName }}</strong> from your wishlist?</p>
+        <p class="text-danger">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="showDeleteConfirm = false">Cancel</button>
+        <button type="button" class="btn btn-danger" (click)="confirmDelete()">
+          <i class="bi bi-trash"></i> Remove
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div *ngIf="editingItem || showDeleteConfirm" class="modal-backdrop fade show"></div>

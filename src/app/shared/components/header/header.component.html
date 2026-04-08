@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <i class="bi bi-compass"></i> Travel Planner
+    </a>
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" [class.show]="isMenuOpen">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0" *ngIf="isLoggedIn">
+        <!-- Show for Regular Users ONLY -->
+        <ng-container *ngIf="isRegularUser()">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/user/destinations" routerLinkActive="active">
+              <i class="bi bi-globe"></i> Destinations
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/user/wishlist" routerLinkActive="active">
+              <i class="bi bi-heart"></i> My Wishlist
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Show for Admin and Super Admin -->
+        <ng-container *ngIf="isAdmin()">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-shield-lock"></i> Admin Panel
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" routerLink="/admin/dashboard">Dashboard</a></li>
+              <li><a class="dropdown-item" routerLink="/admin/destinations">Manage Destinations</a></li>
+              <li><a class="dropdown-item" routerLink="/admin/external/fetch">Fetch from API</a></li>
+              <li *ngIf="isSuperAdmin()"><hr class="dropdown-divider"></li>
+              <li *ngIf="isSuperAdmin()"><a class="dropdown-item" routerLink="/admin/admins">Manage Admins</a></li>
+            </ul>
+          </li>
+        </ng-container>
+
+        <!-- User Menu -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> {{ userName }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#" (click)="logout()">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

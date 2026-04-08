@@ -1,0 +1,272 @@
+<div class="container-fluid mt-4 fade-in-up">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <h1 class="display-4 text-white">👥 Admin Management</h1>
+          <p class="lead text-white-50">Manage system administrators</p>
+        </div>
+        <button class="btn btn-success btn-lg" (click)="openCreateModal()">
+          <i class="bi bi-plus-circle"></i> Create New Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-4">
+      <!-- Stats Summary -->
+      <div class="stats-summary mb-4" *ngIf="!isLoading && admins.length > 0">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="stats-badges">
+            <span class="stat-badge total">
+              <i class="bi bi-people"></i> Total: {{ admins.length }}
+            </span>
+            <span class="stat-badge active">
+              <i class="bi bi-check-circle"></i> Active: {{ getActiveCount() }}
+            </span>
+            <span class="stat-badge inactive">
+              <i class="bi bi-x-circle"></i> Inactive: {{ getInactiveCount() }}
+            </span>
+          </div>
+          <div class="pagination-info" *ngIf="admins.length > 0">
+            Showing {{ admins.length }} administrators
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading administrators...</p>
+      </div>
+
+      <!-- Admins Table -->
+      <div class="table-responsive" *ngIf="!isLoading && admins.length > 0">
+        <table class="table table-hover modern-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Mobile Number</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Created On</th>
+              <th>Created By</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let admin of admins">
+              <td class="fw-bold text-primary">{{ admin.id }}</td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-circle" [class.bg-primary]="admin.role === 'ROLE_ADMIN'" [class.bg-danger]="admin.role === 'ROLE_SUPER_ADMIN'">
+                    {{ admin.fullName.charAt(0) }}
+                  </div>
+                  <div>
+                    <strong>{{ admin.fullName }}</strong>
+                    <br>
+                    <small class="text-muted">{{ admin.role === 'ROLE_SUPER_ADMIN' ? 'Super Administrator' : 'Administrator' }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{{ admin.email }}</td>
+              <td>{{ admin.mobileNumber || 'N/A' }}</td>
+              <td>
+                <span class="badge" [class]="getRoleBadgeClass(admin.role)">
+                  <i class="bi" [class.bi-shield-shaded]="admin.role === 'ROLE_SUPER_ADMIN'" [class.bi-shield]="admin.role === 'ROLE_ADMIN'"></i>
+                  {{ admin.role === 'ROLE_SUPER_ADMIN' ? 'Super Admin' : 'Admin' }}
+                </span>
+              </td>
+              <td>
+                <span class="status-badge" [class.status-active]="admin.isActive" [class.status-inactive]="!admin.isActive">
+                  <i class="bi" [class.bi-check-circle-fill]="admin.isActive" [class.bi-x-circle-fill]="!admin.isActive"></i>
+                  {{ admin.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <div class="date-info">
+                  <i class="bi bi-calendar3"></i>
+                  {{ admin.createdOn | date:'mediumDate' }}
+                </div>
+              </td>
+              <td>
+                <div class="creator-info">
+                  <i class="bi bi-person-badge"></i>
+                  {{ admin.createdBy?.fullName || 'System' }}
+                </div>
+              </td>
+              <td class="text-center">
+                <div class="action-buttons">
+                  <button class="btn btn-sm btn-outline-primary" 
+                          (click)="openEditModal(admin)" 
+                          [disabled]="admin.role === 'ROLE_SUPER_ADMIN'"
+                          title="Edit Admin">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn btn-sm" 
+                          [class.btn-outline-warning]="admin.isActive" 
+                          [class.btn-outline-success]="!admin.isActive" 
+                          (click)="toggleAdminStatus(admin)" 
+                          [disabled]="admin.role === 'ROLE_SUPER_ADMIN'"
+                          [title]="admin.isActive ? 'Deactivate Admin' : 'Activate Admin'">
+                    <i [class.bi-pause-circle]="admin.isActive" [class.bi-play-circle]="!admin.isActive"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!isLoading && admins.length === 0" class="text-center py-5">
+        <div class="empty-state-icon">
+          <i class="bi bi-people"></i>
+        </div>
+        <h3 class="text-muted mt-3">No administrators found</h3>
+        <p class="text-muted">Create your first admin user to get started</p>
+        <button class="btn btn-primary mt-3" (click)="openCreateModal()">
+          <i class="bi bi-plus-circle"></i> Create First Admin
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Create Admin Modal -->
+<div class="modal fade" [class.show]="showCreateModal" [style.display]="showCreateModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-gradient-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-person-plus"></i> Create New Admin
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModals()"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="createForm" (ngSubmit)="createAdmin()">
+          <div class="mb-3">
+            <label class="form-label">Full Name <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-person"></i>
+              </span>
+              <input type="text" class="form-control border-start-0" formControlName="fullName" placeholder="Enter full name">
+            </div>
+            <div class="invalid-feedback" *ngIf="createForm.get('fullName')?.invalid && createForm.get('fullName')?.touched">
+              Full name is required (min 2 characters)
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Email <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input type="email" class="form-control border-start-0" formControlName="email" placeholder="Enter email address">
+            </div>
+            <div class="invalid-feedback" *ngIf="createForm.get('email')?.invalid && createForm.get('email')?.touched">
+              Valid email is required
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Password <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-key"></i>
+              </span>
+              <input type="password" class="form-control border-start-0" formControlName="password" placeholder="Enter password">
+            </div>
+            <div class="invalid-feedback" *ngIf="createForm.get('password')?.invalid && createForm.get('password')?.touched">
+              Password must be at least 8 characters
+            </div>
+            <small class="text-muted">Password must contain at least 8 characters</small>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-phone"></i>
+              </span>
+              <input type="tel" class="form-control border-start-0" formControlName="mobileNumber" placeholder="Enter mobile number (optional)">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModals()">
+          <i class="bi bi-x-circle"></i> Cancel
+        </button>
+        <button type="button" class="btn btn-primary" (click)="createAdmin()" [disabled]="isLoading">
+          <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+          <i class="bi bi-check-circle"></i> Create Admin
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Admin Modal -->
+<div class="modal fade" [class.show]="showEditModal" [style.display]="showEditModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-gradient-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-person-gear"></i> Edit Admin
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModals()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-info-card mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="avatar-lg" [class.bg-primary]="selectedAdmin?.role === 'ROLE_ADMIN'" [class.bg-danger]="selectedAdmin?.role === 'ROLE_SUPER_ADMIN'">
+              {{ selectedAdmin?.fullName?.charAt(0) }}
+            </div>
+            <div>
+              <h5 class="mb-1">{{ selectedAdmin?.fullName }}</h5>
+              <p class="text-muted mb-0">{{ selectedAdmin?.email }}</p>
+              <span class="badge" [class]="getRoleBadgeClass(selectedAdmin?.role || '')">
+                {{ selectedAdmin?.role === 'ROLE_SUPER_ADMIN' ? 'Super Administrator' : 'Administrator' }}
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <form [formGroup]="editForm" (ngSubmit)="updateAdmin()">
+          <div class="mb-3">
+            <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-phone"></i>
+              </span>
+              <input type="tel" class="form-control border-start-0" formControlName="mobileNumber" placeholder="Enter mobile number">
+            </div>
+            <div class="invalid-feedback" *ngIf="editForm.get('mobileNumber')?.invalid && editForm.get('mobileNumber')?.touched">
+              Mobile number is required
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModals()">
+          <i class="bi bi-x-circle"></i> Cancel
+        </button>
+        <button type="button" class="btn btn-primary" (click)="updateAdmin()" [disabled]="isLoading">
+          <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+          <i class="bi bi-save"></i> Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div *ngIf="showCreateModal || showEditModal" class="modal-backdrop fade show"></div>

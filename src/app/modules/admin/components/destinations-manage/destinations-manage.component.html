@@ -1,0 +1,532 @@
+<div class="container-fluid mt-4 fade-in-up">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="display-4 text-black">⚙️ Manage Destinations</h1>
+      <p class="lead text-black-50">Review, approve, and manage all destinations</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-4">
+      <!-- Filters Section -->
+      <div class="filters-section mb-4">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-search"></i>
+              </span>
+              <input 
+                type="text" 
+                class="form-control border-start-0" 
+                placeholder="Search by country or capital..."
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="onSearch()">
+            </div>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="statusFilter" (change)="onStatusFilter()">
+              <option value="">All Status</option>
+              <option value="PENDING">Pending</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-currency-dollar"></i>
+              </span>
+              <input 
+                type="text" 
+                class="form-control border-start-0" 
+                placeholder="Filter by currency..."
+                [(ngModel)]="currencyFilter"
+                (keyup.enter)="onCurrencyFilter()">
+            </div>
+          </div>
+          <div class="col-md-2">
+            <input 
+              type="date" 
+              class="form-control" 
+              placeholder="Created From"
+              [(ngModel)]="createdOnFrom"
+              (change)="onDateFromChange()">
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+              <i class="bi bi-x-circle"></i> Clear All Filters
+            </button>
+          </div>
+        </div>
+        
+        <!-- Second row of filters -->
+        <div class="row g-3 mt-2">
+          <div class="col-md-3">
+            <input 
+              type="date" 
+              class="form-control" 
+              placeholder="Created To"
+              [(ngModel)]="createdOnTo"
+              (change)="onDateToChange()">
+          </div>
+          <div class="col-md-9">
+            <div class="text-muted small mt-2">
+              <i class="bi bi-info-circle"></i> Filter by creation date range
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Summary -->
+      <div class="stats-summary mb-4" *ngIf="!isLoading">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="stats-badges">
+            <span class="stat-badge total">Total: {{ totalItems }}</span>
+            <span class="stat-badge pending">Pending: {{ getPendingCount() }}</span>
+            <span class="stat-badge approved">Approved: {{ getApprovedCount() }}</span>
+            <span class="stat-badge rejected">Rejected: {{ getRejectedCount() }}</span>
+          </div>
+          <div class="pagination-info">
+            Showing {{ destinations.length }} of {{ totalItems }} entries
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading destinations...</p>
+      </div>
+
+      <!-- Destinations Table -->
+      <div class="table-responsive" *ngIf="!isLoading && destinations.length > 0">
+        <table class="table table-hover modern-table">
+          <thead>
+            <tr>
+              <th>Flag</th>
+              <th (click)="sortBy('COUNTRY_NAME')" style="cursor: pointer;">
+                Country <i [class]="getSortIcon('COUNTRY_NAME')"></i>
+              </th>
+              <th>Code</th>
+              <th>Capital</th>
+              <th>Region</th>
+              <th>Population</th>
+              <th>Currency</th>
+              <th (click)="sortBy('STATUS')" style="cursor: pointer;">
+                Status <i [class]="getSortIcon('STATUS')"></i>
+              </th>
+              <th (click)="sortBy('CREATION_DATE')" style="cursor: pointer;">
+                Created <i [class]="getSortIcon('CREATION_DATE')"></i>
+              </th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let destination of destinations">
+              <td>
+                <img [src]="destination.flagUrl" class="table-flag" alt="flag" (error)="onFlagError($event)">
+               </td>
+              <td>
+                <strong>{{ destination.countryName }}</strong>
+                <br>
+                <small class="text-muted">ID: {{ destination.id }}</small>
+               </td>
+              <td><span class="badge bg-primary">{{ destination.countryCode }}</span> </td>
+              <td>{{ destination.capital || 'N/A' }} </td>
+              <td>{{ destination.region || 'N/A' }} </td>
+              <td>{{ formatPopulation(destination.population) }} </td>
+              <td>
+                <span class="currency-badge">
+                  {{ destination.currencyCode || 'N/A' }}
+                </span>
+               </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <span [class]="getStatusBadgeClass(destination.status)">
+                    <i *ngIf="destination.status === 'APPROVED'" class="bi bi-check-circle"></i>
+                    <i *ngIf="destination.status === 'PENDING'" class="bi bi-clock"></i>
+                    <i *ngIf="destination.status === 'REJECTED'" class="bi bi-x-circle"></i>
+                    {{ destination.status }}
+                  </span>
+                  <!-- Note indicator for rejected destinations -->
+                  <i *ngIf="destination.status === 'REJECTED' && destination.note" 
+                     class="bi bi-chat-text-fill text-warning" 
+                     title="Rejection reason: {{ destination.note }}"
+                     style="cursor: help;">
+                  </i>
+                </div>
+                </td>
+              <td>
+                <small>{{ destination.createdOn | date:'MMM d, y' }}</small>
+                <br>
+                <small class="text-muted">by {{ destination.createdBy?.fullName || 'System' }}</small>
+                </td>
+              <td>
+                <div class="btn-group-vertical btn-group-sm" role="group">
+                  <button class="btn btn-outline-info btn-sm" (click)="viewDetails(destination)" title="View Details">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <button class="btn btn-outline-primary btn-sm mt-1" (click)="openEditModal(destination)" title="Edit">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button *ngIf="showApproveButton(destination.status)" 
+                          class="btn btn-outline-success btn-sm mt-1" 
+                          (click)="approveDestination(destination)" title="Approve">
+                    <i class="bi bi-check-lg"></i>
+                  </button>
+                  <button *ngIf="showRejectButton(destination.status)" 
+                          class="btn btn-outline-warning btn-sm mt-1" 
+                          (click)="openRejectModal(destination)" title="Reject">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!isLoading && destinations.length === 0" class="text-center py-5">
+        <i class="bi bi-database-x display-1 text-muted"></i>
+        <h3 class="text-muted mt-3">No destinations found</h3>
+        <p class="text-muted">Try adjusting your filters or add destinations from external API</p>
+        <a routerLink="/admin/external/fetch" class="btn btn-primary mt-3">
+          <i class="bi bi-cloud-download"></i> Fetch from API
+        </a>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="totalItems > pageSize" class="d-flex justify-content-center mt-4">
+        <nav>
+          <ul class="pagination">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <a class="page-link" href="#" (click)="onPageChange(currentPage - 1); $event.preventDefault()">
+                <i class="bi bi-chevron-double-left"></i>
+              </a>
+            </li>
+            <li class="page-item" *ngFor="let page of getPageNumbers()" [class.active]="page === currentPage">
+              <a class="page-link" href="#" (click)="onPageChange(page); $event.preventDefault()">{{ page }}</a>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage >= Math.ceil(totalItems / pageSize)">
+              <a class="page-link" href="#" (click)="onPageChange(currentPage + 1); $event.preventDefault()">
+                <i class="bi bi-chevron-double-right"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Details Modal -->
+<div class="modal fade" [class.show]="selectedDestination" [style.display]="selectedDestination ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" [class.bg-gradient-primary]="selectedDestination?.status !== 'REJECTED'" [class.bg-danger]="selectedDestination?.status === 'REJECTED'">
+        <h5 class="modal-title">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          Destination Details
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body" *ngIf="selectedDestination">
+        <!-- Loading State -->
+        <div *ngIf="selectedDestination.isLoading" class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="mt-3">Loading destination details...</p>
+        </div>
+        
+        <!-- Content -->
+        <ng-container *ngIf="!selectedDestination.isLoading">
+          <!-- Rejection Note Banner - Show only if status is REJECTED -->
+          <div *ngIf="selectedDestination.status === 'REJECTED' && selectedDestination.note" class="rejection-banner mb-4">
+            <div class="rejection-header">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <strong>Rejection Reason</strong>
+            </div>
+            <div class="rejection-content">
+              {{ selectedDestination.note }}
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-5">
+              <div class="flag-container">
+                <img 
+                  [src]="selectedDestination.flagUrl" 
+                  class="img-fluid rounded mb-3" 
+                  [alt]="selectedDestination.countryName + ' flag'" 
+                  (error)="onFlagError($event)"
+                  style="width: 100%; height: 200px; object-fit: cover;">
+              </div>
+              <h4 class="mt-2">{{ selectedDestination.countryName }}</h4>
+              <p class="text-muted">{{ selectedDestination.countryCode }}</p>
+              <div class="status-badge-container">
+                <span [class]="getStatusBadgeClass(selectedDestination.status)" class="d-inline-block">
+                  <i *ngIf="selectedDestination.status === 'APPROVED'" class="bi bi-check-circle"></i>
+                  <i *ngIf="selectedDestination.status === 'PENDING'" class="bi bi-clock"></i>
+                  <i *ngIf="selectedDestination.status === 'REJECTED'" class="bi bi-x-circle"></i>
+                  {{ selectedDestination.status }}
+                </span>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="details-grid">
+                <div class="detail-item">
+                  <i class="bi bi-building"></i>
+                  <div>
+                    <strong>Capital:</strong> 
+                    <span>{{ selectedDestination.capital || 'N/A' }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-globe"></i>
+                  <div>
+                    <strong>Region:</strong> 
+                    <span>{{ selectedDestination.region || 'N/A' }}</span>
+                  </div>
+                </div>
+                <div class="detail-item" *ngIf="selectedDestination.subregion">
+                  <i class="bi bi-diagram-3"></i>
+                  <div>
+                    <strong>Subregion:</strong> 
+                    <span>{{ selectedDestination.subregion }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-people"></i>
+                  <div>
+                    <strong>Population:</strong> 
+                    <span>{{ formatPopulation(selectedDestination.population) }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-cash"></i>
+                  <div>
+                    <strong>Currency:</strong> 
+                    <span>{{ selectedDestination.currencyName || 'N/A' }} ({{ selectedDestination.currencyCode || 'N/A' }})</span>
+                  </div>
+                </div>
+                <div class="detail-item" *ngIf="selectedDestination.languages">
+                  <i class="bi bi-chat"></i>
+                  <div>
+                    <strong>Languages:</strong> 
+                    <span>{{ selectedDestination.languages }}</span>
+                  </div>
+                </div>
+                <div class="detail-item" *ngIf="selectedDestination.timezones">
+                  <i class="bi bi-clock"></i>
+                  <div>
+                    <strong>Timezones:</strong> 
+                    <span>{{ selectedDestination.timezones }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-person"></i>
+                  <div>
+                    <strong>Created By:</strong> 
+                    <span>{{ selectedDestination.createdBy?.fullName || 'System' }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-calendar"></i>
+                  <div>
+                    <strong>Created On:</strong> 
+                    <span>{{ selectedDestination.createdOn | date:'medium' }}</span>
+                  </div>
+                </div>
+                <div class="detail-item" *ngIf="selectedDestination.lastModifiedBy">
+                  <i class="bi bi-person-badge"></i>
+                  <div>
+                    <strong>Last Modified By:</strong> 
+                    <span>{{ selectedDestination.lastModifiedBy?.fullName || 'System' }}</span>
+                  </div>
+                </div>
+                <div class="detail-item" *ngIf="selectedDestination.lastModifiedOn">
+                  <i class="bi bi-calendar-check"></i>
+                  <div>
+                    <strong>Last Modified On:</strong> 
+                    <span>{{ selectedDestination.lastModifiedOn | date:'medium' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">
+          <i class="bi bi-x-circle"></i> Close
+        </button>
+        <button *ngIf="showApproveButton(selectedDestination?.status)" 
+                class="btn btn-success" 
+                (click)="approveDestination(selectedDestination); closeModal()">
+          <i class="bi bi-check-lg"></i> Approve
+        </button>
+        <button *ngIf="showRejectButton(selectedDestination?.status)" 
+                class="btn btn-warning" 
+                (click)="openRejectModal(selectedDestination); closeModal()">
+          <i class="bi bi-x-lg"></i> Reject
+        </button>
+        <button class="btn btn-primary" (click)="openEditModal(selectedDestination); closeModal()">
+          <i class="bi bi-pencil"></i> Edit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reject Modal -->
+<div class="modal fade" [class.show]="showRejectModal" [style.display]="showRejectModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-warning text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-exclamation-triangle"></i> Reject Destination
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to reject <strong>{{ destinationToReject?.countryName }}</strong>?</p>
+        <div class="mb-3">
+          <label class="form-label">Rejection Reason <span class="text-muted">(Optional)</span></label>
+          <textarea 
+            class="form-control" 
+            rows="3" 
+            [(ngModel)]="rejectNotes" 
+            placeholder="Provide reason for rejection..."></textarea>
+          <small class="text-muted">This note will be visible to the user who created the destination.</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">
+          <i class="bi bi-x-circle"></i> Cancel
+        </button>
+        <button type="button" class="btn btn-warning" (click)="confirmReject()">
+          <i class="bi bi-check-circle"></i> Confirm Reject
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Destination Modal -->
+<div class="modal fade" [class.show]="showEditModal" [style.display]="showEditModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-gradient-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-pencil-square"></i> Edit Destination
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body" *ngIf="destinationToEdit">
+        <form [formGroup]="editForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Country Code *</label>
+                <input type="text" class="form-control" formControlName="countryCode" placeholder="EG, USA, UAE">
+                <div class="invalid-feedback" *ngIf="editForm.get('countryCode')?.invalid && editForm.get('countryCode')?.touched">
+                  Country code must be 2-3 uppercase letters
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Country Name *</label>
+                <input type="text" class="form-control" formControlName="countryName" placeholder="Egypt, United States">
+                <div class="invalid-feedback" *ngIf="editForm.get('countryName')?.invalid && editForm.get('countryName')?.touched">
+                  Country name is required (2-150 characters)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="mb-3">
+                <label class="form-label">Capital</label>
+                <input type="text" class="form-control" formControlName="capital" placeholder="Cairo">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-3">
+                <label class="form-label">Region</label>
+                <input type="text" class="form-control" formControlName="region" placeholder="Africa">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-3">
+                <label class="form-label">Subregion</label>
+                <input type="text" class="form-control" formControlName="subregion" placeholder="North Africa">
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Population</label>
+                <input type="number" class="form-control" formControlName="population" placeholder="100000000">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Flag URL</label>
+                <input type="text" class="form-control" formControlName="flagUrl" placeholder="https://flagcdn.com/eg.svg">
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Currency Name</label>
+                <input type="text" class="form-control" formControlName="currencyName" placeholder="Egyptian Pound">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Currency Code</label>
+                <input type="text" class="form-control" formControlName="currencyCode" placeholder="EGP">
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Languages</label>
+                <input type="text" class="form-control" formControlName="languages" placeholder="Arabic, English">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Timezones</label>
+                <input type="text" class="form-control" formControlName="timezones" placeholder="UTC+2">
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="saveEdit()" [disabled]="isSubmitting">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+          <i class="bi bi-save"></i> Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop for modals -->
+<div *ngIf="selectedDestination || showRejectModal || showEditModal" class="modal-backdrop fade show"></div>

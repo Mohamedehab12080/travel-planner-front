@@ -1,0 +1,79 @@
+<!-- Wishlist Modal -->
+<div class="modal fade" [class.show]="showModal" [style.display]="showModal ? 'block' : 'none'" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-gradient-primary text-white">
+        <div class="d-flex align-items-center">
+          <img 
+            *ngIf="destinationFlag" 
+            [src]="destinationFlag" 
+            class="modal-flag me-2" 
+            [alt]="destinationName"
+            style="width: 40px; height: 30px; object-fit: cover; border-radius: 4px;">
+          <h5 class="modal-title">
+            <i class="bi bi-heart-fill me-2"></i>
+            Add to Wishlist
+          </h5>
+        </div>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center mb-4">
+          <h4>{{ destinationName }}</h4>
+          <p class="text-muted">Customize your travel plan</p>
+        </div>
+
+        <form [formGroup]="wishlistForm" (ngSubmit)="onSubmit()">
+          <!-- Priority Selection -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">
+              <i class="bi bi-star-fill text-warning me-1"></i> Priority Level
+            </label>
+            <div class="priority-slider-container">
+              <input 
+                type="range" 
+                class="form-range" 
+                min="1" 
+                max="5" 
+                formControlName="priority"
+                (input)="wishlistForm.get('priority')?.setValue($any($event.target).value)">
+              <div class="priority-labels mt-2">
+                <span>Low (1)</span>
+                <span>Medium (3)</span>
+                <span>High (5)</span>
+              </div>
+              <div class="text-center mt-3">
+                <span class="priority-stars-display">{{ getPriorityStars(wishlistForm.get('priority')?.value || 3) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">
+              <i class="bi bi-pencil-square me-1"></i> Personal Notes (Optional)
+            </label>
+            <textarea 
+              formControlName="notes"
+              class="form-control" 
+              rows="4" 
+              placeholder="Why do you want to visit this country? Share your thoughts, travel plans, or dreams..."></textarea>
+          </div>
+
+          <div class="modal-footer px-0 pb-0">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">
+              <i class="bi bi-x-circle"></i> Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+              <i class="bi bi-heart-fill"></i> Add to Wishlist
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div *ngIf="showModal" class="modal-backdrop fade show"></div>
