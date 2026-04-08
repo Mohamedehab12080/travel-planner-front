@@ -1,27 +1,55 @@
-# TravelDestinationPlanner
+# Travel Destination Planner - Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+## 📋 Prerequisites
 
-## Development server
+### Required Installation (One Time Only)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+**Node.js** must be installed on your computer before running the application.
 
-## Code scaffolding
+- **Download:** https://nodejs.org/
+- **Version:** LTS (18.x or 20.x)
+- **Installation:** Use default settings
+- **After install:** Restart your computer
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+> ⚠️ **Important:** This is the ONLY manual installation required. Everything else is automatic!
 
-## Build
+## 🚀 One-Click Setup & Run
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. **Double-click `start-frontend.bat`**
 
-## Running unit tests
+2. **First-time setup** (2-5 minutes):
+   - Script automatically checks for Node.js
+   - Installs Angular CLI globally
+   - Downloads all required dependencies
+   - Starts the application
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+3. **Application opens automatically** in your browser at `http://localhost:4200`
 
-## Running end-to-end tests
+4. **Subsequent runs** will start immediately (no waiting)
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## 📁 What's Included in This Package
 
-## Further help
+| File | Purpose |
+|------|---------|
+| `start-frontend.bat` | Main launcher - handles everything automatically |
+| `src/` | Application source code |
+| `package.json` | Dependencies list |
+| `README.txt` | This file |
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## 💻 System Requirements
+
+| Requirement | Minimum |
+|-------------|---------|
+| Operating System | Windows 10 / 11 |
+| Node.js | 18.x or 20.x (LTS) |
+| RAM | 4GB (8GB recommended) |
+| Internet | Required for first-time setup |
+| Backend Server | Must be running on `http://localhost:7002` |
+
+## 🔧 Running the Backend
+
+This frontend requires the backend server to be running:
+
+```bash
+ your backend clone path\ApplicationRunner\travel.exe
+```

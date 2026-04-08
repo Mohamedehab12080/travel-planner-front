@@ -1,0 +1,14 @@
+node_modules\
+.git\
+.gitignore
+.angular\
+logs\
+*.log
+.DS_Store
+Thumbs.db
+*.suo
+*.user
+*.sln
+.vs\
+.vscode\
+.idea\
