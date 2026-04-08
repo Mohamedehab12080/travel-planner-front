@@ -60,6 +60,7 @@ export interface DestinationListItemVTO {
   };
   createdOn: string;
   lastModifiedOn: string;
+  inWishlist: boolean;
 }
 
 // Result set for list view

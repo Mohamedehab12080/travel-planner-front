@@ -188,7 +188,13 @@
       <div *ngIf="!isLoading">
         <div class="row g-4" *ngIf="destinations.length > 0">
           <div class="col-md-6 col-lg-4 col-xl-3" *ngFor="let destination of destinations">
-            <div class="card destination-card h-100">
+            <div class="card destination-card h-100" [class.in-wishlist]="isInWishlist(destination)">
+              <!-- Wishlist Badge -->
+              <div class="wishlist-badge" *ngIf="isInWishlist(destination)">
+                <i class="bi bi-heart-fill"></i>
+                <span>In Wishlist</span>
+              </div>
+              
               <div class="flag-container">
                 <img 
                   [src]="destination.flagUrl" 
@@ -198,7 +204,10 @@
               </div>
               <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
-                  <h5 class="card-title mb-0">{{ destination.countryName }}</h5>
+                  <h5 class="card-title mb-0">
+                    {{ destination.countryName }}
+                    <i class="bi bi-heart-fill text-danger ms-1" *ngIf="isInWishlist(destination)" style="font-size: 0.8rem;"></i>
+                  </h5>
                   <span class="badge bg-primary">{{ destination.countryCode }}</span>
                 </div>
                 <div class="destination-info">
@@ -210,14 +219,18 @@
                   </p>
                 </div>
               </div>
-              <!-- Card Footer - Updated to open modal -->
+              <!-- Card Footer - Updated to show different button text when in wishlist -->
               <div class="card-footer bg-transparent">
                 <div class="d-flex gap-2">
                   <a [routerLink]="['/user/destinations', destination.id]" class="btn btn-outline-primary flex-grow-1">
                     <i class="bi bi-eye"></i> Details
                   </a>
-                  <button class="btn btn-primary" (click)="openWishlistModal(destination)">
-                    <i class="bi bi-heart"></i> Wishlist
+                  <button class="btn" 
+                          [class.btn-primary]="!isInWishlist(destination)"
+                          [class.btn-success]="isInWishlist(destination)"
+                          (click)="openWishlistModal(destination)">
+                    <i class="bi" [class.bi-heart]="!isInWishlist(destination)" [class.bi-heart-fill]="isInWishlist(destination)"></i>
+                    {{ isInWishlist(destination) ? 'In Wishlist' : 'Wishlist' }}
                   </button>
                 </div>
               </div>
@@ -231,7 +244,9 @@
           [destinationId]="selectedDestinationId"
           [destinationName]="selectedDestinationName"
           [destinationFlag]="selectedDestinationFlag"
-          (success)="onWishlistAdded()">
+          [isInWishlist]="selectedDestinationInWishlist"
+          (success)="onWishlistAdded()"
+          (removed)="onWishlistRemoved(selectedDestinationId!)">
         </app-wishlist-modal>
         
         <!-- Empty State -->

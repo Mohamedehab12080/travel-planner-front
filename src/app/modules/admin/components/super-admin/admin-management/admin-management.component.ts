@@ -10,12 +10,17 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class AdminManagementComponent implements OnInit {
   admins: AdminUser[] = [];
+  filteredAdmins: AdminUser[] = [];
   isLoading = false;
   showCreateModal = false;
   showEditModal = false;
   selectedAdmin: AdminUser | null = null;
   createForm: FormGroup;
   editForm: FormGroup;
+  
+  // Search and filter properties
+  searchQuery: string = '';
+  statusFilter: string = 'all'; // 'all', 'active', 'inactive'
 
   constructor(
     private superAdminService: SuperAdminService,
@@ -43,6 +48,7 @@ export class AdminManagementComponent implements OnInit {
     this.superAdminService.getAllAdmins().subscribe({
       next: (admins) => {
         this.admins = admins;
+        this.applyFilters();
         this.isLoading = false;
       },
       error: (error) => {
@@ -50,6 +56,51 @@ export class AdminManagementComponent implements OnInit {
         this.isLoading = false;
       }
     });
+  }
+
+  applyFilters(): void {
+    let filtered = [...this.admins];
+    
+    // Apply status filter
+    if (this.statusFilter === 'active') {
+      filtered = filtered.filter(admin => admin.isActive === true);
+    } else if (this.statusFilter === 'inactive') {
+      filtered = filtered.filter(admin => admin.isActive === false);
+    }
+    
+    // Apply search query (name, email, or phone)
+    if (this.searchQuery.trim()) {
+      const query = this.searchQuery.toLowerCase().trim();
+      filtered = filtered.filter(admin => 
+        admin.fullName.toLowerCase().includes(query) ||
+        admin.email.toLowerCase().includes(query) ||
+        (admin.mobileNumber && admin.mobileNumber.toLowerCase().includes(query))
+      );
+    }
+    
+    this.filteredAdmins = filtered;
+  }
+
+  clearFilters(): void {
+    this.searchQuery = '';
+    this.statusFilter = 'all';
+    this.applyFilters();
+  }
+
+  getFilteredCount(): number {
+    return this.filteredAdmins.length;
+  }
+
+  getActiveCount(): number {
+    return this.filteredAdmins.filter(admin => admin.isActive).length;
+  }
+
+  getInactiveCount(): number {
+    return this.filteredAdmins.filter(admin => !admin.isActive).length;
+  }
+
+  getTotalCount(): number {
+    return this.admins.length;
   }
 
   openCreateModal(): void {
@@ -130,14 +181,6 @@ export class AdminManagementComponent implements OnInit {
       });
     }
   }
-
-    getActiveCount(): number {
-    return this.admins.filter(admin => admin.isActive).length;
-    }
-
-    getInactiveCount(): number {
-    return this.admins.filter(admin => !admin.isActive).length;
-    }
     
   closeModals(): void {
     this.showCreateModal = false;

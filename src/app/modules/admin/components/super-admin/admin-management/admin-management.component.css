@@ -8,15 +8,12 @@
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  color: white !important;
+  color: #1a202c !important;
 }
 
-.text-white {
-  color: white !important;
-}
-
-.text-white-50 {
-  color: rgba(255, 255, 255, 0.7) !important;
+.lead {
+  font-size: 1.1rem;
+  color: #4a5568;
 }
 
 /* Card Styles */
@@ -30,6 +27,39 @@
 
 .card-body {
   padding: 1.5rem;
+}
+
+/* Filters Section */
+.filters-section {
+  background: #f8f9fa;
+  padding: 1.25rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+}
+
+.filters-section .input-group-text,
+.filters-section .form-control,
+.filters-section .form-select {
+  background: white !important;
+  border-color: #e2e8f0 !important;
+  color: #1a202c !important;
+}
+
+.filters-section .input-group-text {
+  background: white !important;
+  color: #667eea !important;
+}
+
+.filters-section .form-control::placeholder {
+  color: #a0aec0 !important;
+}
+
+.filter-info .badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
 }
 
 /* Stats Summary */
@@ -75,7 +105,7 @@
 }
 
 /* Button Styles */
-.btn-success {
+.btn-gradient-success {
   background: linear-gradient(135deg, #28a745, #20c997);
   border: none;
   padding: 0.75rem 1.5rem;
@@ -85,17 +115,31 @@
   color: white !important;
 }
 
-.btn-success:hover {
+.btn-gradient-success:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
   color: white !important;
 }
 
-/* Table Styles - FIXED for text visibility */
+.btn-outline-secondary {
+  border: 1px solid #e2e8f0;
+  color: #6c757d;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  background: #f8f9fa;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* Table Styles */
 .modern-table {
   border-radius: 12px;
   overflow: hidden;
   background: white;
+  width: 100%;
 }
 
 .modern-table thead th {
@@ -124,22 +168,8 @@
   vertical-align: middle;
   padding: 1rem;
   font-size: 0.875rem;
-  color: #2d3748 !important;  /* Dark text for visibility */
-  background: white;
-}
-
-/* Table text colors */
-.modern-table tbody td .fw-bold,
-.modern-table tbody td strong {
   color: #2d3748 !important;
-}
-
-.modern-table tbody td .text-muted {
-  color: #6c757d !important;
-}
-
-.modern-table tbody td .text-primary {
-  color: #667eea !important;
+  background: white;
 }
 
 /* Avatar Styles */
@@ -194,14 +224,6 @@
   background: linear-gradient(135deg, #667eea, #764ba2) !important;
 }
 
-.bg-success {
-  background: linear-gradient(135deg, #28a745, #20c997) !important;
-}
-
-.bg-secondary {
-  background: #6c757d !important;
-}
-
 /* Status Badge */
 .status-badge {
   padding: 0.25rem 0.75rem;
@@ -223,10 +245,6 @@
   color: #721c24 !important;
 }
 
-.status-active i, .status-inactive i {
-  font-size: 0.7rem;
-}
-
 /* Date and Creator Info */
 .date-info, .creator-info {
   display: flex;
@@ -234,11 +252,6 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   color: #6c757d !important;
-}
-
-.date-info i, .creator-info i {
-  font-size: 0.875rem;
-  color: #6c757d;
 }
 
 /* Action Buttons */
@@ -289,18 +302,6 @@
   color: white !important;
 }
 
-/* Admin Info Card */
-.admin-info-card {
-  background: #f8f9fa;
-  padding: 1rem;
-  border-radius: 12px;
-}
-
-.admin-info-card h5,
-.admin-info-card p {
-  color: #2d3748 !important;
-}
-
 /* Modal Styles */
 .modal-content {
   border-radius: 20px;
@@ -336,15 +337,15 @@
   gap: 0.75rem;
 }
 
-/* Form Styles */
-.form-label {
+/* Form Styles in Modal */
+.modal-body .form-label {
   font-weight: 600;
   color: #2d3748 !important;
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
 }
 
-.form-control {
+.modal-body .form-control {
   border-radius: 10px;
   border: 1px solid #e2e8f0;
   padding: 0.625rem 1rem;
@@ -354,28 +355,39 @@
   color: #1a202c !important;
 }
 
-.form-control:focus {
+.modal-body .form-control:focus {
   border-color: #667eea;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
   outline: none;
-  background: white !important;
-  color: #1a202c !important;
 }
 
-.form-control::placeholder {
-  color: #a0aec0 !important;
-}
-
-.input-group-text {
+.modal-body .input-group-text {
   background: white !important;
   border: 1px solid #e2e8f0;
   color: #667eea !important;
 }
 
-.invalid-feedback {
+.modal-body .invalid-feedback {
   font-size: 0.75rem;
   margin-top: 0.5rem;
   color: #dc3545 !important;
+}
+
+.modal-body .text-muted {
+  color: #6c757d !important;
+  font-size: 0.7rem;
+}
+
+/* Admin Info Card */
+.admin-info-card {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.admin-info-card h5,
+.admin-info-card p {
+  color: #2d3748 !important;
 }
 
 /* Modal Buttons */
@@ -428,15 +440,6 @@
   color: #cbd5e0;
 }
 
-.display-1 {
-  font-size: 5rem;
-  opacity: 0.5;
-}
-
-.text-muted {
-  color: #6c757d !important;
-}
-
 /* Animations */
 @keyframes fadeInUp {
   from {
@@ -468,6 +471,10 @@
   }
   
   .card-body {
+    padding: 1rem;
+  }
+  
+  .filters-section {
     padding: 1rem;
   }
   
@@ -530,6 +537,11 @@
     width: 100%;
     margin: 0.25rem 0;
   }
+  
+  .filter-info {
+    text-align: left !important;
+    margin-top: 0.5rem;
+  }
 }
 
 /* Dark Mode Support */
@@ -565,28 +577,36 @@
     color: #a0aec0;
   }
   
-  .form-label {
-    color: #e2e8f0 !important;
+  .filters-section {
+    background: #1a202c;
   }
   
-  .form-control {
-    background: #1a202c !important;
-    border-color: #4a5568;
-    color: #e2e8f0 !important;
-  }
-  
-  .form-control:focus {
+  .filters-section .input-group-text,
+  .filters-section .form-control,
+  .filters-section .form-select {
     background: #2d3748 !important;
-  }
-  
-  .input-group-text {
-    background: #1a202c !important;
-    border-color: #4a5568;
-    color: #a0aec0 !important;
+    border-color: #4a5568 !important;
+    color: #e2e8f0 !important;
   }
   
   .modal-body {
     background: #2d3748;
+  }
+  
+  .modal-body .form-label {
+    color: #e2e8f0 !important;
+  }
+  
+  .modal-body .form-control {
+    background: #1a202c !important;
+    border-color: #4a5568;
+    color: #e2e8f0 !important;
+  }
+  
+  .modal-body .input-group-text {
+    background: #1a202c !important;
+    border-color: #4a5568;
+    color: #a0aec0 !important;
   }
   
   .modal-footer {

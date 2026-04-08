@@ -1,344 +1,215 @@
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* ==================== EXISTING STYLES ==================== */
 
-/* CSS Variables for theming */
-:root {
-  --primary-color: #4361ee;
-  --primary-dark: #3a0ca3;
-  --secondary-color: #7209b7;
-  --success-color: #06ffa5;
-  --danger-color: #ef233c;
-  --warning-color: #f8961e;
-  --info-color: #4cc9f0;
-  --dark: #1a1a2e;
-  --light: #f8f9fa;
-  --gray: #6c757d;
-  --border-radius: 12px;
-  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  --transition: all 0.3s ease;
+/* Filters Section */
+.filters-section {
+  background: #f8f9fa;
+  padding: 1.25rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.filters-section .input-group-text,
+.filters-section .form-control,
+.filters-section .form-select {
+  background: white;
+  border-color: #e2e8f0;
 }
 
-body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  color: var(--dark);
+.filters-section .input-group-text {
+  background: white;
 }
 
-/* Modern Card Styles */
-.card {
-  border: none;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  transition: var(--transition);
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-}
-
-.card-header {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: white;
-  border: none;
-  padding: 1.25rem 1.5rem;
-  font-weight: 600;
-}
-
-/* Modern Button Styles */
-.btn {
-  border-radius: 8px;
-  padding: 0.625rem 1.25rem;
-  font-weight: 500;
-  transition: var(--transition);
-  border: none;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: white;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
-}
-
-.btn-outline-primary {
-  border: 2px solid var(--primary-color);
-  color: var(--primary-color);
-  background: transparent;
-}
-
-.btn-outline-primary:hover {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: white;
-  transform: translateY(-2px);
-}
-
-/* Modern Form Controls */
-.form-control, .form-select {
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  padding: 0.75rem 1rem;
-  transition: var(--transition);
-  font-size: 0.95rem;
-}
-
-.form-control:focus, .form-select:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
-  outline: none;
-}
-
-/* Modern Table */
-.table {
-  border-radius: var(--border-radius);
-  overflow: hidden;
-}
-
-.table thead th {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: white;
-  font-weight: 600;
-  padding: 1rem;
-  border: none;
-}
-
-.table tbody tr {
-  transition: var(--transition);
-}
-
-.table tbody tr:hover {
-  background-color: rgba(67, 97, 238, 0.05);
-  transform: scale(1.01);
-}
-
-/* Modern Badges */
-.badge {
+.filter-info .badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
   padding: 0.5rem 1rem;
-  border-radius: 20px;
+  font-size: 0.875rem;
   font-weight: 500;
-  font-size: 0.75rem;
 }
 
-.bg-success {
-  background: linear-gradient(135deg, #06ffa5, #00b4d8);
+/* Clear Filters Button */
+.btn-outline-secondary {
+  border: 1px solid #e2e8f0;
+  color: #6c757d;
+  transition: all 0.3s ease;
 }
 
-.bg-warning {
-  background: linear-gradient(135deg, #f8961e, #f3722c);
+.btn-outline-secondary:hover {
+  background: #f8f9fa;
+  border-color: #667eea;
+  color: #667eea;
 }
 
-.bg-danger {
-  background: linear-gradient(135deg, #ef233c, #d90429);
+/* Gradient Success Button */
+.btn-gradient-success {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  color: white !important;
 }
 
-.bg-info {
-  background: linear-gradient(135deg, #4cc9f0, #4895ef);
-}
-
-/* Modern Navigation */
-.navbar {
-  background: rgba(26, 26, 46, 0.95) !important;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-}
-
-.navbar-brand {
-  font-weight: 800;
-  font-size: 1.5rem;
-  background: linear-gradient(135deg, #fff, #4cc9f0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.nav-link {
-  font-weight: 500;
-  transition: var(--transition);
-  position: relative;
-}
-
-.nav-link:hover {
+.btn-gradient-success:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+  color: white !important;
 }
 
-.nav-link.active {
-  color: var(--info-color) !important;
+/* No Results State */
+.text-center .bi-search.display-4 {
+  font-size: 3rem;
+  opacity: 0.5;
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.6s ease forwards;
-}
-
-/* Loading Spinner */
-.spinner-border {
-  width: 3rem;
-  height: 3rem;
-  border-width: 0.2rem;
-}
-
-/* Toast Customization */
-.toast-container {
-  z-index: 1056;
-}
-
-.toast-success {
-  background: linear-gradient(135deg, #06ffa5, #00b4d8);
-  color: white;
-}
-
-.toast-error {
-  background: linear-gradient(135deg, #ef233c, #d90429);
-  color: white;
-}
-
-/* Responsive Design */
+/* Responsive adjustments for filters */
 @media (max-width: 768px) {
-  .card {
-    margin-bottom: 1rem;
+  .filters-section {
+    padding: 1rem;
   }
   
-  .btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
+  .filter-info {
+    text-align: left !important;
+    margin-top: 0.5rem;
   }
   
-  .table {
-    font-size: 0.875rem;
-  }
-  
-  .badge {
-    padding: 0.25rem 0.75rem;
-    font-size: 0.7rem;
+  .filter-info .badge {
+    display: inline-block;
   }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-dark);
-}
-
-/* Loading Skeleton */
-.skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-}
-
-/* Global Form Control Fixes - Override any dark mode issues */
-.form-control,
-.form-select,
-textarea.form-control,
+/* ==================== GLOBAL INPUT FIXES ==================== */
+/* Fix for all form inputs - ensures text is visible */
 input.form-control,
-select.form-select {
-  background-color: white !important;
+textarea.form-control,
+select.form-select,
+.input-group .form-control,
+.modal .form-control,
+.filters-section .form-control,
+.filters-section .form-select {
+  background-color: #ffffff !important;
   color: #1a202c !important;
   border: 1px solid #e2e8f0 !important;
 }
 
-.form-control:focus,
-.form-select:focus,
-textarea.form-control:focus,
+/* Fix for input placeholders */
+input.form-control::placeholder,
+textarea.form-control::placeholder,
+.filters-section .form-control::placeholder {
+  color: #a0aec0 !important;
+  opacity: 1 !important;
+}
+
+/* Fix for input focus state */
 input.form-control:focus,
-select.form-select:focus {
-  background-color: white !important;
+textarea.form-control:focus,
+select.form-select:focus,
+.filters-section .form-control:focus,
+.filters-section .form-select:focus,
+.modal .form-control:focus {
+  background-color: #ffffff !important;
   color: #1a202c !important;
   border-color: #667eea !important;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
   outline: none !important;
 }
 
-/* Fix placeholder text color */
-.form-control::placeholder,
-textarea.form-control::placeholder,
-input.form-control::placeholder {
-  color: #a0aec0 !important;
-  opacity: 1 !important;
+/* Fix for input group text */
+.input-group-text,
+.filters-section .input-group-text,
+.modal .input-group-text {
+  background-color: #ffffff !important;
+  color: #667eea !important;
+  border: 1px solid #e2e8f0 !important;
 }
 
 /* Fix for disabled inputs */
-.form-control:disabled,
-.form-control[readonly] {
+input.form-control:disabled,
+textarea.form-control:disabled {
   background-color: #f8f9fa !important;
   color: #6c757d !important;
 }
 
-/* Fix for input groups */
-.input-group .form-control,
-.input-group .form-select {
-  background-color: white !important;
+/* Fix for readonly inputs */
+input.form-control[readonly] {
+  background-color: #f8f9fa !important;
+  color: #1a202c !important;
 }
 
-.input-group-text {
-  background-color: white !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #667eea !important;
+/* Fix for invalid inputs */
+input.form-control.is-invalid,
+textarea.form-control.is-invalid {
+  border-color: #dc3545 !important;
+  background-color: #ffffff !important;
+  color: #1a202c !important;
 }
 
+/* Fix for valid inputs */
+input.form-control.is-valid,
+textarea.form-control.is-valid {
+  border-color: #28a745 !important;
+  background-color: #ffffff !important;
+  color: #1a202c !important;
+}
+
+/* Fix for select dropdown options */
+select.form-select option {
+  background-color: #ffffff !important;
+  color: #1a202c !important;
+}
+
+/* Fix for dark mode override */
 @media (prefers-color-scheme: dark) {
-  .form-control,
-  .form-select,
-  textarea.form-control,
   input.form-control,
-  select.form-select {
-    background-color: white !important;
+  textarea.form-control,
+  select.form-select,
+  .input-group .form-control,
+  .modal .form-control,
+  .filters-section .form-control,
+  .filters-section .form-select {
+    background-color: #ffffff !important;
     color: #1a202c !important;
   }
   
-  .form-control::placeholder,
-  textarea.form-control::placeholder,
-  input.form-control::placeholder {
+  input.form-control::placeholder,
+  textarea.form-control::placeholder {
     color: #a0aec0 !important;
   }
   
-  .input-group-text {
-    background-color: white !important;
+  .input-group-text,
+  .filters-section .input-group-text {
+    background-color: #ffffff !important;
+    color: #667eea !important;
   }
 }
 
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+/* Fix for autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #1a202c !important;
+  background-color: white !important;
+}
+
+/* Fix for number input spinners */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  opacity: 0.5;
+}
+
+/* Ensure search inputs are visible */
+input[type="search"] {
+  -webkit-appearance: textfield;
+  background-color: white !important;
+  color: #1a202c !important;
+}
+
+/* Fix for the admin management specific inputs */
+.admin-management .form-control,
+.admin-management .input-group-text,
+.admin-management .form-select {
+  background-color: white !important;
+  color: #1a202c !important;
 }

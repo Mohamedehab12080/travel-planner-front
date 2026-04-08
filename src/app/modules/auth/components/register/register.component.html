@@ -1,89 +1,183 @@
-<div class="container mt-5">
+<div class="container mt-4">
   <div class="row justify-content-center">
     <div class="col-md-6 col-lg-5">
-      <div class="card shadow">
-        <div class="card-header bg-success text-white text-center">
-          <h3>📝 Create Account</h3>
-          <p class="mb-0">Join Travel Destination Planner</p>
+      <div class="card modern-card shadow-lg">
+        <div class="card-header gradient-header text-white text-center py-4">
+          <div class="header-icon mb-2">
+            <i class="bi bi-journal-bookmark-fill" style="font-size: 2.5rem;"></i>
+          </div>
+          <h2 class="mb-1 fw-bold">Create Account</h2>
+          <p class="mb-0 opacity-75">Join Travel Destination Planner</p>
         </div>
+        
         <div class="card-body p-4">
           <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <!-- Full Name Field -->
             <div class="mb-3">
-              <label for="fullName" class="form-label">Full Name</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                id="fullName" 
-                formControlName="fullName"
-                [class.is-invalid]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched"
-                placeholder="Enter your full name">
-              <div class="invalid-feedback" *ngIf="registerForm.get('fullName')?.errors?.['required']">
-                Full name is required
-              </div>
-              <div class="invalid-feedback" *ngIf="registerForm.get('fullName')?.errors?.['minlength']">
-                Name must be at least 2 characters
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <label for="email" class="form-label">Email Address</label>
-              <input 
-                type="email" 
-                class="form-control" 
-                id="email" 
-                formControlName="email"
-                [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
-                placeholder="Enter your email">
-              <div class="invalid-feedback" *ngIf="registerForm.get('email')?.errors?.['required']">
-                Email is required
-              </div>
-              <div class="invalid-feedback" *ngIf="registerForm.get('email')?.errors?.['email']">
-                Please enter a valid email
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <label for="password" class="form-label">Password</label>
+              <label for="fullName" class="form-label fw-semibold">
+                <i class="bi bi-person-circle me-1"></i> Full Name <span class="text-danger">*</span>
+              </label>
               <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-person text-muted"></i>
+                </span>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="fullName" 
+                  formControlName="fullName"
+                  [class.is-invalid]="fullName?.invalid && fullName?.touched"
+                  placeholder="Enter your full name">
+              </div>
+              <div class="invalid-feedback" *ngIf="fullName?.invalid && fullName?.touched">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                <span *ngIf="fullName?.errors?.['required']">Full name is required</span>
+                <span *ngIf="fullName?.errors?.['minlength']">Name must be at least 2 characters</span>
+              </div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="mb-3">
+              <label for="email" class="form-label fw-semibold">
+                <i class="bi bi-envelope-fill me-1"></i> Email Address <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-envelope text-muted"></i>
+                </span>
+                <input 
+                  type="email" 
+                  class="form-control" 
+                  id="email" 
+                  formControlName="email"
+                  [class.is-invalid]="email?.invalid && email?.touched"
+                  placeholder="your@email.com">
+              </div>
+              <div class="invalid-feedback" *ngIf="email?.invalid && email?.touched">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                <span *ngIf="email?.errors?.['required']">Email is required</span>
+                <span *ngIf="email?.errors?.['email']">Please enter a valid email address</span>
+              </div>
+              <small class="text-muted d-block mt-1">
+                <i class="bi bi-info-circle"></i> We'll send an activation link to this email
+              </small>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+              <label for="password" class="form-label fw-semibold">
+                <i class="bi bi-lock-fill me-1"></i> Password <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-key text-muted"></i>
+                </span>
                 <input 
                   [type]="showPassword ? 'text' : 'password'" 
                   class="form-control" 
                   id="password" 
                   formControlName="password"
-                  [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+                  [class.is-invalid]="password?.invalid && password?.touched"
                   placeholder="Create a password">
-                <button class="btn btn-outline-secondary" type="button" (click)="togglePasswordVisibility()">
+                <button class="btn btn-outline-secondary" type="button" (click)="togglePasswordVisibility()" style="border-left: none;">
                   <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
                 </button>
-                <div class="invalid-feedback" *ngIf="registerForm.get('password')?.errors?.['required']">
-                  Password is required
+              </div>
+              <div class="invalid-feedback" *ngIf="password?.invalid && password?.touched">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                <span *ngIf="password?.errors?.['required']">Password is required</span>
+                <span *ngIf="password?.errors?.['minlength']">Password must be at least 8 characters</span>
+              </div>
+              
+              <!-- Password Strength Meter -->
+              <div class="password-strength mt-2" *ngIf="password?.value && password?.value.length > 0">
+                <div class="progress" style="height: 4px;">
+                  <div class="progress-bar" [class]="getPasswordStrengthClass()" 
+                       [style.width]="getPasswordStrength() + '%'"></div>
                 </div>
-                <div class="invalid-feedback" *ngIf="registerForm.get('password')?.errors?.['minlength']">
-                  Password must be at least 8 characters
+                <div class="d-flex justify-content-between align-items-center mt-1">
+                  <small class="text-muted">Strength: {{ getPasswordStrengthText() }}</small>
+                  <small class="text-success" *ngIf="getPasswordStrength() === 100">
+                    <i class="bi bi-check-circle-fill"></i> Strong!
+                  </small>
                 </div>
               </div>
             </div>
 
+            <!-- Confirm Password Field -->
             <div class="mb-3">
-              <label for="mobileNumber" class="form-label">Mobile Number (Optional)</label>
-              <input 
-                type="tel" 
-                class="form-control" 
-                id="mobileNumber" 
-                formControlName="mobileNumber"
-                placeholder="Enter your mobile number">
+              <label for="confirmPassword" class="form-label fw-semibold">
+                <i class="bi bi-shield-lock-fill me-1"></i> Confirm Password <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-shield-check text-muted"></i>
+                </span>
+                <input 
+                  [type]="showConfirmPassword ? 'text' : 'password'" 
+                  class="form-control" 
+                  id="confirmPassword" 
+                  formControlName="confirmPassword"
+                  [class.is-invalid]="confirmPassword?.invalid && confirmPassword?.touched"
+                  placeholder="Confirm your password">
+                <button class="btn btn-outline-secondary" type="button" (click)="toggleConfirmPasswordVisibility()" style="border-left: none;">
+                  <i [class]="showConfirmPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback" *ngIf="confirmPassword?.invalid && confirmPassword?.touched">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                <span *ngIf="confirmPassword?.errors?.['required']">Please confirm your password</span>
+                <span *ngIf="confirmPassword?.errors?.['mismatch']">Passwords do not match</span>
+              </div>
             </div>
 
-            <button type="submit" class="btn btn-success w-100 mb-3" [disabled]="isLoading">
+            <!-- Mobile Number Field (Optional) -->
+            <div class="mb-4">
+              <label for="mobileNumber" class="form-label fw-semibold">
+                <i class="bi bi-phone-fill me-1"></i> Mobile Number
+                <span class="text-muted fw-normal">(Optional)</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-phone text-muted"></i>
+                </span>
+                <input 
+                  type="tel" 
+                  class="form-control" 
+                  id="mobileNumber" 
+                  formControlName="mobileNumber"
+                  placeholder="+20 123 456 7890">
+              </div>
+              <small class="text-muted d-block mt-1">
+                <i class="bi bi-info-circle"></i> Used for account recovery
+              </small>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-gradient w-100 py-2 mb-3" [disabled]="isLoading">
               <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-              Create Account
+              <i class="bi bi-person-plus-fill me-2" *ngIf="!isLoading"></i>
+              {{ isLoading ? 'Creating Account...' : 'Create Account' }}
             </button>
 
+            <!-- Login Link -->
             <div class="text-center">
-              <a routerLink="/auth/login" class="text-decoration-none">Already have an account? Sign In</a>
+              <p class="mb-0 text-white">
+                Already have an account? 
+                <a routerLink="/auth/login" class="text-decoration-none fw-semibold">
+                  Sign In <i class="bi bi-arrow-right"></i>
+                </a>
+              </p>
             </div>
           </form>
         </div>
+      </div>
+      
+      <!-- Footer Note -->
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          <i class="bi bi-shield-check"></i> Your information is secure with us
+        </small>
       </div>
     </div>
   </div>

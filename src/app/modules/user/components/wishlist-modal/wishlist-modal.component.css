@@ -7,9 +7,16 @@
 }
 
 .modal-header {
-  background: linear-gradient(135deg, #667eea, #764ba2);
   border-bottom: none;
   padding: 1.25rem 1.5rem;
+}
+
+.modal-header.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.modal-header.bg-success {
+  background: linear-gradient(135deg, #28a745, #20c997);
 }
 
 .modal-header .btn-close-white {
@@ -128,9 +135,35 @@
   box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
 }
 
-.modal-footer .btn-primary:disabled {
+.modal-footer .btn-success {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border: none;
+  color: white;
+}
+
+.modal-footer .btn-success:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.modal-footer .btn-outline-danger {
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  background: transparent;
+}
+
+.modal-footer .btn-outline-danger:hover:not(:disabled) {
+  background: #dc3545;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.modal-footer .btn-primary:disabled,
+.modal-footer .btn-success:disabled,
+.modal-footer .btn-outline-danger:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+  transform: none;
 }
 
 /* Responsive */
@@ -140,11 +173,58 @@
   }
   
   .modal-footer .btn {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
   }
   
   .priority-stars-display {
     font-size: 1rem;
   }
+  
+  .modal-footer .d-flex {
+    flex-wrap: wrap;
+  }
+  
+  .modal-footer .btn {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  /* Already in Wishlist Styles */
+.modal-header.bg-warning {
+  background: linear-gradient(135deg, #f8961e, #f3722c);
+}
+
+.already-in-wishlist-icon {
+  animation: heartBeat 0.5s ease;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  border: none;
+  border-radius: 12px;
+  color: #0c5460;
+}
+
+.alert-info i {
+  font-size: 1.2rem;
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 }

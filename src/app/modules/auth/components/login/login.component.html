@@ -1,45 +1,54 @@
 <div class="login-container">
-  <div class="container mt-5">
+  <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-6 col-lg-5">
-        <div class="card shadow">
-          <div class="card-header bg-primary text-white text-center">
-            <h3>🌍 Travel Destination Planner</h3>
-            <p class="mb-0">Sign in to your account</p>
+        <div class="card modern-card shadow-lg">
+          <div class="card-header gradient-header text-white text-center py-4">
+            <div class="header-icon mb-2">
+              <i class="bi bi-globe-americas" style="font-size: 2.5rem;"></i>
+            </div>
+            <h2 class="mb-1 fw-bold">Welcome Back</h2>
+            <p class="mb-0 opacity-75">Sign in to your account</p>
           </div>
+          
           <div class="card-body p-4">
             <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <!-- Email Field -->
               <div class="mb-3">
-                <label for="email" class="form-label">Email Address</label>
+                <label for="email" class="form-label fw-semibold">
+                  <i class="bi bi-envelope-fill me-1"></i> Email Address
+                </label>
                 <div class="input-group">
-                  <span class="input-group-text bg-white border-end-0">
-                    <i class="bi bi-envelope"></i>
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-envelope text-muted"></i>
                   </span>
                   <input 
                     type="email" 
-                    class="form-control border-start-0" 
+                    class="form-control" 
                     id="email" 
                     formControlName="email"
                     [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
-                    placeholder="Enter your email">
+                    placeholder="your@email.com">
                 </div>
-                <div class="invalid-feedback" *ngIf="loginForm.get('email')?.errors?.['required']">
-                  Email is required
-                </div>
-                <div class="invalid-feedback" *ngIf="loginForm.get('email')?.errors?.['email']">
-                  Please enter a valid email
+                <div class="invalid-feedback" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                  <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                  <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</span>
+                  <span *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email</span>
                 </div>
               </div>
 
-              <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
+              <!-- Password Field -->
+              <div class="mb-2">
+                <label for="password" class="form-label fw-semibold">
+                  <i class="bi bi-lock-fill me-1"></i> Password
+                </label>
                 <div class="input-group">
-                  <span class="input-group-text bg-white border-end-0">
-                    <i class="bi bi-key"></i>
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-key text-muted"></i>
                   </span>
                   <input 
                     [type]="showPassword ? 'text' : 'password'" 
-                    class="form-control border-start-0" 
+                    class="form-control" 
                     id="password" 
                     formControlName="password"
                     [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
@@ -48,33 +57,45 @@
                     <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
                   </button>
                 </div>
-                <div class="invalid-feedback" *ngIf="loginForm.get('password')?.errors?.['required']">
-                  Password is required
-                </div>
-                <div class="invalid-feedback" *ngIf="loginForm.get('password')?.errors?.['minlength']">
-                  Password must be at least 6 characters
+                <div class="invalid-feedback" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                  <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                  <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+                  <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
                 </div>
               </div>
 
               <!-- Forgot Password Link -->
-              <div class="text-end mb-3">
-                <a routerLink="/auth/forgot-password" class="text-decoration-none small">
+              <div class="text-end mb-4">
+                <a routerLink="/auth/forgot-password" class="forgot-link">
                   <i class="bi bi-question-circle"></i> Forgot Password?
                 </a>
               </div>
 
-              <button type="submit" class="btn btn-primary w-100 mb-3" [disabled]="isLoading">
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-gradient w-100 py-2 mb-3" [disabled]="isLoading">
                 <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                <i class="bi bi-box-arrow-in-right"></i> Sign In
+                <i class="bi bi-box-arrow-in-right me-2" *ngIf="!isLoading"></i>
+                {{ isLoading ? 'Signing In...' : 'Sign In' }}
               </button>
 
+              <!-- Register Link -->
               <div class="text-center">
-                <a routerLink="/auth/register" class="text-decoration-none">
-                  <i class="bi bi-person-plus"></i> Don't have an account? Create Account
-                </a>
+                <p class="mb-0">
+                  Don't have an account? 
+                  <a routerLink="/auth/register" class="text-decoration-none fw-semibold">
+                    Create Account <i class="bi bi-arrow-right"></i>
+                  </a>
+                </p>
               </div>
             </form>
           </div>
+        </div>
+        
+        <!-- Footer Note -->
+        <div class="text-center mt-3">
+          <small class="text-white-50">
+            <i class="bi bi-shield-check"></i> Secure login with JWT authentication
+          </small>
         </div>
       </div>
     </div>

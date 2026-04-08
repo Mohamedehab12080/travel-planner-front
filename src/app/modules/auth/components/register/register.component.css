@@ -1,19 +1,277 @@
-.card {
-  border-radius: 10px;
+/* Register Component Styles */
+.container {
+  min-height: calc(100vh - 100px);
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Modern Card */
+.modern-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: white;
+}
+
+.modern-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Gradient Header */
+.gradient-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
   border: none;
 }
 
-.card-header {
-  border-radius: 10px 10px 0 0;
-  padding: 20px;
+.header-icon i {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.btn-success {
-  padding: 12px;
+.gradient-header h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.5px;
+}
+
+.gradient-header p {
+  font-size: 0.875rem;
+}
+
+/* Form Labels */
+.form-label {
+  color: #2d3748;
+  font-size: 0.85rem;
   font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Input Groups */
+.input-group-text {
+  background-color: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-right: none;
+  padding: 0.625rem 0.875rem;
+}
+
+.form-control {
+  border: 1px solid #e2e8f0;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  background: white;
 }
 
 .form-control:focus {
-  box-shadow: none;
-  border-color: #198754;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  outline: none;
+  z-index: 1;
+}
+
+.input-group:focus-within .input-group-text {
+  border-color: #667eea;
+  background-color: #f8f9fa;
+}
+
+/* Password Toggle Button */
+.btn-outline-secondary {
+  border: 1px solid #e2e8f0;
+  border-left: none;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  background: #f8f9fa;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* Invalid Feedback */
+.invalid-feedback {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+.is-invalid:focus {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Password Strength */
+.password-strength {
+  animation: fadeIn 0.3s ease;
+}
+
+.password-strength .progress {
+  border-radius: 2px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  transition: width 0.3s ease;
+}
+
+.progress-bar.weak {
+  background: linear-gradient(90deg, #dc3545, #ff6b6b);
+}
+
+.progress-bar.medium {
+  background: linear-gradient(90deg, #f8961e, #ffb347);
+}
+
+.progress-bar.strong {
+  background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+/* Gradient Button */
+.btn-gradient {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  padding: 0.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.btn-gradient:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+  color: white;
+}
+
+.btn-gradient:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Links */
+a {
+  color: #667eea;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+/* Text Utilities */
+.text-muted {
+  color: #6c757d !important;
+  font-size: 0.75rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  .gradient-header {
+    padding: 1.25rem !important;
+  }
+  
+  .gradient-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .header-icon i {
+    font-size: 2rem !important;
+  }
+  
+  .card-body {
+    padding: 1.25rem !important;
+  }
+  
+  .form-control,
+  .input-group-text,
+  .btn-outline-secondary {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .btn-gradient {
+    padding: 0.625rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .modern-card {
+    background: #2d3748;
+  }
+  
+  .form-label {
+    color: #e2e8f0;
+  }
+  
+  .form-control {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .input-group-text {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #a0aec0;
+  }
+  
+  .btn-outline-secondary {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #a0aec0;
+  }
+  
+  .btn-outline-secondary:hover {
+    background: #2d3748;
+    color: #667eea;
+  }
+  
+  .form-control:focus {
+    border-color: #667eea;
+  }
+  
+  .text-muted {
+    color: #a0aec0 !important;
+  }
+}
+
+/* Loading State */
+.spinner-border {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-width: 0.15em;
+}
+
+/* Required field */
+.text-danger {
+  color: #dc3545;
 }

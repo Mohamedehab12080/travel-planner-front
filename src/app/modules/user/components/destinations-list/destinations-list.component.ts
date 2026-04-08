@@ -25,6 +25,7 @@ export class DestinationsListComponent implements OnInit {
   selectedDestinationId: number | null = null;
   selectedDestinationName: string = '';
   selectedDestinationFlag: string = '';
+  selectedDestinationInWishlist: boolean = false; // Track if destination is already in wishlist
   
   // Sorting properties - initialized as null (don't send to backend)
   orderBy: OrderByAttribute | null = null;
@@ -66,6 +67,7 @@ export class DestinationsListComponent implements OnInit {
         this.isLoading = false;
         
         console.log(`✅ Loaded ${this.destinations.length} destinations out of ${this.totalItems} total`);
+        console.log('📊 Wishlist status:', this.destinations.map(d => ({ name: d.countryName, inWishlist: d.inWishlist })));
       },
       error: (error) => {
         console.error('❌ Error loading destinations:', error);
@@ -80,6 +82,7 @@ export class DestinationsListComponent implements OnInit {
     this.selectedDestinationId = destination.id;
     this.selectedDestinationName = destination.countryName;
     this.selectedDestinationFlag = destination.flagUrl;
+    this.selectedDestinationInWishlist = destination.inWishlist || false;
     
     if (this.wishlistModal) {
       this.wishlistModal.open();
@@ -88,8 +91,20 @@ export class DestinationsListComponent implements OnInit {
 
   // Handle successful add to wishlist
   onWishlistAdded(): void {
-    // Optional: reload destinations to update UI if needed
-    // this.loadDestinations();
+    // Reload destinations to update the UI and reflect the updated wishlist status
+    this.loadDestinations();
+    this.toastr.success('Wishlist updated successfully!', 'Success');
+  }
+
+  // Handle removal from wishlist
+  onWishlistRemoved(destinationId: number): void {
+    this.loadDestinations();
+    this.toastr.info('Destination removed from wishlist', 'Wishlist Updated');
+  }
+
+  // Check if destination is in wishlist
+  isInWishlist(destination: DestinationListItemVTO): boolean {
+    return destination.inWishlist === true;
   }
 
   onSearch(): void {

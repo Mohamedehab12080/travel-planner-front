@@ -12,12 +12,14 @@ export class WishlistModalComponent implements OnInit {
   @Input() destinationId: number | null = null;
   @Input() destinationName: string = '';
   @Input() destinationFlag: string = '';
+  @Input() isInWishlist: boolean = false;  // Check if already in wishlist
   @Output() close = new EventEmitter<void>();
   @Output() success = new EventEmitter<void>();
 
   wishlistForm: FormGroup;
   isSubmitting = false;
   showModal = false;
+  isLoading = false;
 
   constructor(
     private fb: FormBuilder,
@@ -34,7 +36,11 @@ export class WishlistModalComponent implements OnInit {
 
   open(): void {
     this.showModal = true;
-    this.wishlistForm.reset({ priority: 3, notes: '' });
+    
+    if (!this.isInWishlist) {
+      // Reset form for new wishlist item
+      this.wishlistForm.reset({ priority: 3, notes: '' });
+    }
   }
 
   closeModal(): void {
@@ -50,6 +56,13 @@ export class WishlistModalComponent implements OnInit {
 
     if (!this.destinationId) {
       this.toastr.error('Invalid destination', 'Error');
+      return;
+    }
+
+    // Don't allow adding if already in wishlist
+    if (this.isInWishlist) {
+      this.toastr.warning(`${this.destinationName} is already in your wishlist!`, 'Already Added');
+      this.closeModal();
       return;
     }
 
