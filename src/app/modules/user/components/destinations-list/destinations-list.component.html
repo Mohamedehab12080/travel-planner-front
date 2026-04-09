@@ -10,14 +10,14 @@
     <div class="card-body p-4"> 
       <!-- Search and Filter Section -->
       <div class="row g-3 mb-4">
-        <div class="col-md-4">
+        <div class="col-md-3">
           <div class="input-group">
-            <span class="input-group-text bg-white border-end-0">
+            <span class="input-group-text">
               <i class="bi bi-search"></i>
             </span>
             <input 
               type="text" 
-              class="form-control border-start-0" 
+              class="form-control" 
               placeholder="Search by country or capital..."
               [(ngModel)]="quickSearch"
               (keyup.enter)="onSearch()">
@@ -25,23 +25,28 @@
         </div>
         <div class="col-md-3">
           <div class="input-group">
-            <span class="input-group-text bg-white border-end-0">
+            <span class="input-group-text">
               <i class="bi bi-currency-dollar"></i>
             </span>
             <input 
               type="text" 
-              class="form-control border-start-0" 
+              class="form-control" 
               placeholder="Filter by currency..."
               [(ngModel)]="currencyQuickSearch"
               (keyup.enter)="onCurrencyFilter()">
           </div>
         </div>
         <div class="col-md-2">
+          <button class="btn btn-gradient-search w-100" (click)="applySearch()">
+            <i class="bi bi-search"></i> Search
+          </button>
+        </div>
+        <div class="col-md-2">
           <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
             <i class="bi bi-x-circle"></i> Clear
           </button>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
           <div class="dropdown">
             <button class="btn btn-outline-primary w-100 dropdown-toggle" type="button" data-bs-toggle="dropdown">
               <i class="bi bi-sort-down"></i> Sort: {{ getSortDisplayText() }}
@@ -90,6 +95,25 @@
               </li>
             </ul>
           </div>
+        </div>
+      </div>
+
+      <!-- Active Filters Display -->
+      <div class="active-filters mb-3" *ngIf="quickSearch || currencyQuickSearch || orderBy">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <span class="text-muted small">Active filters:</span>
+          <span class="filter-tag" *ngIf="quickSearch">
+            <i class="bi bi-search"></i> {{ quickSearch }}
+            <button class="filter-remove" (click)="quickSearch = ''; applySearch()">×</button>
+          </span>
+          <span class="filter-tag" *ngIf="currencyQuickSearch">
+            <i class="bi bi-currency-dollar"></i> {{ currencyQuickSearch }}
+            <button class="filter-remove" (click)="currencyQuickSearch = ''; applySearch()">×</button>
+          </span>
+          <span class="filter-tag" *ngIf="orderBy">
+            <i class="bi bi-sort-down"></i> {{ getSortDisplayText() }}
+            <button class="filter-remove" (click)="orderBy = null; orderDir = null; applySearch()">×</button>
+          </span>
         </div>
       </div>
 
@@ -219,7 +243,7 @@
                   </p>
                 </div>
               </div>
-              <!-- Card Footer - Updated to show different button text when in wishlist -->
+              <!-- Card Footer -->
               <div class="card-footer bg-transparent">
                 <div class="d-flex gap-2">
                   <a [routerLink]="['/user/destinations', destination.id]" class="btn btn-outline-primary flex-grow-1">

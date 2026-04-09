@@ -1,5 +1,5 @@
-/* Activate Account Component Styles */
-.container {
+/* Activation Component Styles */
+.activation-container {
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -8,57 +8,151 @@
   padding: 2rem;
 }
 
-.card {
+.activation-card {
   border: none;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  background: white;
   animation: slideUp 0.5s ease;
-  background: rgba(255, 255, 255, 0.98);
 }
 
-.card-body {
-  padding: 3rem;
+/* Success Card */
+.success-card {
+  border-top: 5px solid #28a745;
 }
 
-/* Success/Error Icons */
-.bi-check-circle-fill, .bi-x-circle-fill {
+.success-icon {
   font-size: 5rem;
-  animation: scaleIn 0.5s ease;
+  color: #28a745;
+  animation: bounce 0.5s ease;
 }
 
-.text-success {
-  color: #28a745 !important;
+/* Error Card */
+.error-card {
+  border-top: 5px solid #dc3545;
 }
 
-.text-danger {
-  color: #dc3545 !important;
+.error-icon {
+  font-size: 5rem;
+  color: #dc3545;
+  animation: shake 0.5s ease;
 }
 
-/* Typography */
-h3 {
-  font-size: 1.75rem;
+/* Expired Card */
+.expired-card {
+  border-top: 5px solid #ffc107;
+}
+
+.expired-icon {
+  font-size: 5rem;
+  color: #ffc107;
+  animation: pulse 0.5s ease;
+}
+
+/* Alert Styles */
+.alert-info {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  border: none;
+  border-radius: 12px;
+  color: #0c5460;
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, #fff3e0, #ffe8cc);
+  border: none;
+  border-radius: 12px;
+  color: #856404;
+}
+
+.alert-warning ul,
+.alert-info ul {
+  padding-left: 1.25rem;
+}
+
+.alert-warning li,
+.alert-info li {
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Countdown Styles */
+.countdown-box {
+  text-align: center;
+}
+
+.countdown-circle {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3);
+  animation: pulse 1s infinite;
+}
+
+.countdown-number {
+  font-size: 2.5rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  color: white;
 }
 
-p {
-  font-size: 1rem;
-  color: #4a5568;
-  margin-bottom: 1.5rem;
-}
-
-/* Progress Bar */
 .progress {
-  height: 6px;
-  border-radius: 3px;
+  border-radius: 10px;
   background-color: #e2e8f0;
-  overflow: hidden;
 }
 
 .progress-bar {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  animation: progressAnimation 3s linear;
+  transition: width 0.3s linear;
+}
+
+/* Resend Form Styles */
+.resend-form {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 16px;
+  margin-top: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.resend-form .form-label {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+.resend-form .input-group {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.resend-form .input-group-text {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-right: none;
+  color: #667eea;
+}
+
+.resend-form .form-control {
+  border: 1px solid #e2e8f0;
+  border-left: none;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  background: white;
+  color: #1a202c;
+}
+
+.resend-form .form-control:focus {
+  border-color: #667eea;
+  box-shadow: none;
+}
+
+.resend-form .invalid-feedback {
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+  color: #dc3545;
 }
 
 /* Button Styles */
@@ -69,36 +163,42 @@ p {
   font-weight: 600;
   border-radius: 12px;
   transition: all 0.3s ease;
-  margin: 0 0.5rem;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
 }
 
-.btn-outline-secondary {
-  border: 2px solid #6c757d;
-  color: #6c757d;
-  background: transparent;
+.btn-warning {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  border: none;
   padding: 0.75rem 1.5rem;
   font-weight: 600;
   border-radius: 12px;
   transition: all 0.3s ease;
-  margin: 0 0.5rem;
+  color: white;
+}
+
+.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);
+  color: white;
+}
+
+.btn-outline-secondary {
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #6c757d;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s ease;
 }
 
 .btn-outline-secondary:hover {
-  background: #6c757d;
-  color: white;
-  transform: translateY(-2px);
-}
-
-/* Loading Spinner */
-.spinner-border {
-  width: 4rem;
-  height: 4rem;
-  border-width: 0.2rem;
+  background: #f8f9fa;
+  border-color: #667eea;
   color: #667eea;
 }
 
@@ -114,92 +214,147 @@ p {
   }
 }
 
-@keyframes scaleIn {
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeIn {
   from {
     opacity: 0;
-    transform: scale(0);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
-@keyframes progressAnimation {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
-  }
+/* Spinner */
+.spinner-border {
+  border-width: 0.2rem;
 }
 
-/* Success Animation */
-.success-animation {
-  animation: bounceIn 0.6s ease;
-}
-
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    transform: scale(1);
-  }
+/* Horizontal Rule */
+hr {
+  border-color: #e2e8f0;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .container {
+  .activation-container {
     padding: 1rem;
   }
   
-  .card-body {
-    padding: 2rem;
+  .success-icon,
+  .error-icon,
+  .expired-icon {
+    font-size: 3.5rem;
   }
   
-  h3 {
-    font-size: 1.5rem;
+  .countdown-circle {
+    width: 60px;
+    height: 60px;
   }
   
-  p {
+  .countdown-number {
+    font-size: 1.75rem;
+  }
+  
+  .btn-primary,
+  .btn-warning,
+  .btn-outline-secondary {
+    padding: 0.5rem 1rem;
     font-size: 0.875rem;
   }
   
-  .btn-primary, .btn-outline-secondary {
-    padding: 0.625rem 1rem;
-    font-size: 0.875rem;
-    margin: 0.25rem;
+  .alert-warning,
+  .alert-info {
+    font-size: 0.8rem;
   }
   
-  .bi-check-circle-fill, .bi-x-circle-fill {
-    font-size: 3rem;
+  .resend-form {
+    padding: 1rem;
   }
 }
 
 /* Dark Mode */
 @media (prefers-color-scheme: dark) {
-  .card {
+  .activation-card {
     background: #2d3748;
-  }
-  
-  p {
-    color: #a0aec0;
   }
   
   .text-muted {
     color: #a0aec0 !important;
   }
   
-  .progress {
-    background-color: #4a5568;
+  .alert-warning {
+    background: #2d1f00;
+    color: #ffcc80;
+  }
+  
+  .alert-info {
+    background: #0c2a33;
+    color: #9de0ff;
+  }
+  
+  .resend-form {
+    background: #1a202c;
+  }
+  
+  .resend-form .form-label {
+    color: #e2e8f0;
+  }
+  
+  .resend-form .input-group-text {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #a0aec0;
+  }
+  
+  .resend-form .form-control {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .btn-outline-secondary {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #a0aec0;
+  }
+  
+  .btn-outline-secondary:hover {
+    background: #2d3748;
+    color: #667eea;
+  }
+  
+  hr {
+    border-color: #4a5568;
   }
 }

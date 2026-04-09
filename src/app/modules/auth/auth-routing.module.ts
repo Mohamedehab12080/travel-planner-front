@@ -14,6 +14,7 @@ const routes: Routes = [
   { path: 'reset-password', component: ResetPasswordComponent },
   { path: 'reset-verify', component: ResetPasswordVerifyComponent },
   { path: 'activate', component: ActivateAccountComponent },
+  { path: 'activate/:token', component: ActivateAccountComponent },
   { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];
 

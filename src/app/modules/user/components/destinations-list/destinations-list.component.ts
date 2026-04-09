@@ -25,11 +25,14 @@ export class DestinationsListComponent implements OnInit {
   selectedDestinationId: number | null = null;
   selectedDestinationName: string = '';
   selectedDestinationFlag: string = '';
-  selectedDestinationInWishlist: boolean = false; // Track if destination is already in wishlist
+  selectedDestinationInWishlist: boolean = false;
   
-  // Sorting properties - initialized as null (don't send to backend)
+  // Sorting properties
   orderBy: OrderByAttribute | null = null;
   orderDir: OrderDirection | null = null;
+
+  // Track if search has been applied
+  searchApplied = false;
 
   constructor(
     private destinationService: DestinationService,
@@ -38,6 +41,20 @@ export class DestinationsListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // Load initial destinations on page load
+    this.loadDestinations();
+  }
+
+  // New method: Apply search with button click
+  applySearch(): void {
+    console.log('🔍 Applying search with:', {
+      quickSearch: this.quickSearch,
+      currencyQuickSearch: this.currencyQuickSearch,
+      orderBy: this.orderBy,
+      orderDir: this.orderDir
+    });
+    this.currentPage = 1;
+    this.searchApplied = true;
     this.loadDestinations();
   }
 
@@ -50,10 +67,10 @@ export class DestinationsListComponent implements OnInit {
       pageSize: this.pageSize
     };
     
-    // Only add sorting params if orderBy is selected (send orderDir as DESC by default)
+    // Only add sorting params if orderBy is selected
     if (this.orderBy) {
       params.orderBy = this.orderBy;
-      params.orderDir = this.orderDir || 'DESC'; // Default to DESC if not set
+      params.orderDir = this.orderDir || 'DESC';
     }
 
     console.log('📤 Loading destinations with params:', params);
@@ -67,7 +84,6 @@ export class DestinationsListComponent implements OnInit {
         this.isLoading = false;
         
         console.log(`✅ Loaded ${this.destinations.length} destinations out of ${this.totalItems} total`);
-        console.log('📊 Wishlist status:', this.destinations.map(d => ({ name: d.countryName, inWishlist: d.inWishlist })));
       },
       error: (error) => {
         console.error('❌ Error loading destinations:', error);
@@ -77,7 +93,6 @@ export class DestinationsListComponent implements OnInit {
     });
   }
 
-  // Open wishlist modal
   openWishlistModal(destination: DestinationListItemVTO): void {
     this.selectedDestinationId = destination.id;
     this.selectedDestinationName = destination.countryName;
@@ -89,34 +104,28 @@ export class DestinationsListComponent implements OnInit {
     }
   }
 
-  // Handle successful add to wishlist
   onWishlistAdded(): void {
-    // Reload destinations to update the UI and reflect the updated wishlist status
     this.loadDestinations();
     this.toastr.success('Wishlist updated successfully!', 'Success');
   }
 
-  // Handle removal from wishlist
   onWishlistRemoved(destinationId: number): void {
     this.loadDestinations();
     this.toastr.info('Destination removed from wishlist', 'Wishlist Updated');
   }
 
-  // Check if destination is in wishlist
   isInWishlist(destination: DestinationListItemVTO): boolean {
     return destination.inWishlist === true;
   }
 
+  // Called when pressing Enter in search field
   onSearch(): void {
-    console.log('🔍 Searching with:', this.quickSearch);
-    this.currentPage = 1;
-    this.loadDestinations();
+    this.applySearch();
   }
 
+  // Called when pressing Enter in currency filter field
   onCurrencyFilter(): void {
-    console.log('💰 Filtering by currency:', this.currencyQuickSearch);
-    this.currentPage = 1;
-    this.loadDestinations();
+    this.applySearch();
   }
 
   clearFilters(): void {
@@ -126,26 +135,24 @@ export class DestinationsListComponent implements OnInit {
     this.orderBy = null;
     this.orderDir = null;
     this.currentPage = 1;
+    this.searchApplied = false;
     this.loadDestinations();
   }
 
-  // Method called from dropdown menu items
   setSort(orderBy: OrderByAttribute, orderDir: OrderDirection): void {
     this.orderBy = orderBy;
     this.orderDir = orderDir;
-    this.loadDestinations();
+    this.applySearch();
   }
 
   toggleSort(field: OrderByAttribute): void {
     if (this.orderBy === field && this.orderDir) {
-      // Toggle direction if same field and direction exists
       this.orderDir = this.orderDir === 'ASC' ? 'DESC' : 'ASC';
     } else {
-      // New field, set both field and default direction DESC
       this.orderBy = field;
       this.orderDir = 'DESC';
     }
-    this.loadDestinations();
+    this.applySearch();
   }
 
   getSortDisplayText(): string {

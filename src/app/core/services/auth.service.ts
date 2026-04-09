@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
@@ -105,7 +105,18 @@ export class AuthService {
     return this.http.post<ActivationResponse>(`${this.apiUrl}/auth/forgot-password`, { email });
   }
 
-  // NEW: Verify reset password token
+  verifyActivationToken(token: string): Observable<ActivationResponse> {
+    return this.http.get<ActivationResponse>(`${this.apiUrl}/auth/activate/verify`, { 
+      params: { token } 
+    });
+  }
+
+  activateAccount(token: string): Observable<ActivationResponse> {
+    return this.http.get<ActivationResponse>(`${this.apiUrl}/auth/activate`, { 
+      params: { token } 
+    });
+  }
+
   verifyResetToken(token: string): Observable<ActivationResponse> {
     return this.http.get<ActivationResponse>(`${this.apiUrl}/auth/reset-verify`, { params: { token } });
   }
@@ -114,12 +125,10 @@ export class AuthService {
     return this.http.post<ActivationResponse>(`${this.apiUrl}/auth/reset-password`, data);
   }
 
-  activateAccount(token: string): Observable<ActivationResponse> {
-    return this.http.get<ActivationResponse>(`${this.apiUrl}/auth/activate`, { params: { token } });
-  }
-
   resendActivationEmail(email: string): Observable<ActivationResponse> {
-    return this.http.post<ActivationResponse>(`${this.apiUrl}/auth/resend-activation`, null, { params: { email } });
+    return this.http.post<ActivationResponse>(`${this.apiUrl}/auth/resend-activation`, null, { 
+      params: { email } 
+    });
   }
 
   logout(): void {
